@@ -138,51 +138,52 @@
 		# Default: true
 		entity_heads: true
 		entity_icon: {
-			"minecraft:slime": true
-			"minecraft:salmon": false
-			"crittersandcompanions:koi_fish": true
 			"minecraft:creeper": true
-			"minecraft:cod": false
-			"crittersandcompanions:otter": true
-			"minecraft:skeleton": true
-			"crittersandcompanions:red_panda": true
-			"minecraft:bat": true
-			"minecraft:squid": true
-			"minecraft:zombie": true
-			"minecraft:cat": true
-			"minecraft:pig": true
-			"minecraft:frog": true
-			"minecraft:trader_llama": true
-			"minecraft:blaze": true
-			"crittersandcompanions:ladybug": true
-			"minecraft:enderman": true
-			"minecraft:bee": true
-			"minecraft:wolf": true
-			"minecraft:turtle": true
 			"minecraft:spider": true
-			"minecraft:zombie_villager": true
-			"minecraft:chicken": true
-			"minecraft:skeleton_horse": true
-			"minecraft:glow_squid": true
-			"minecraft:villager": true
-			"minecraft:horse": true
-			"minecraft:iron_golem": true
-			"crittersandcompanions:jumping_spider": true
-			"minecraft:parrot": true
-			"minecraft:camel": true
-			"minecraft:cow": true
-			"minecraft:sheep": true
-			"crittersandcompanions:stick_bug": true
-			"minecraft:tropical_fish": false
 			"minecraft:axolotl": true
-			"minecraft:wandering_trader": true
-			"crittersandcompanions:dragonfly": true
-			"crittersandcompanions:roly_poly": true
-			"minecraft:armadillo": true
+			"minecraft:glow_squid": true
+			"minecraft:cod": false
+			"minecraft:skeleton_horse": true
+			"minecraft:iron_golem": true
+			"minecraft:sheep": true
+			"minecraft:frog": true
+			"minecraft:tropical_fish": false
+			"minecraft:trader_llama": true
+			"crittersandcompanions:koi_fish": true
+			"minecraft:slime": true
 			"minecraft:rabbit": true
-			"minecraft:panda": true
+			"minecraft:parrot": true
+			"crittersandcompanions:roly_poly": true
+			"crittersandcompanions:stick_bug": true
+			"minecraft:horse": true
+			"minecraft:cow": true
+			"minecraft:turtle": true
+			"minecraft:camel": true
 			"crittersandcompanions:ferret": true
+			"minecraft:salmon": false
+			"minecraft:chicken": true
+			"minecraft:zombie_villager": true
+			"minecraft:skeleton": true
+			"crittersandcompanions:ladybug": true
 			"minecraft:llama": true
+			"minecraft:bee": true
+			"minecraft:enderman": true
+			"minecraft:wandering_trader": true
+			"minecraft:panda": true
+			"minecraft:villager": true
+			"crittersandcompanions:red_panda": true
+			"minecraft:squid": true
+			"minecraft:armadillo": true
+			"crittersandcompanions:otter": true
+			"minecraft:blaze": true
+			"minecraft:zombie": true
+			"minecraft:bat": true
+			"crittersandcompanions:jumping_spider": true
+			"minecraft:pig": true
+			"crittersandcompanions:dragonfly": true
+			"minecraft:wolf": true
+			"minecraft:cat": true
+			"crittersandcompanions:leaf_insect": true
 		}
 		
 		# Minimap font scaling (values not a multiple of 0.5 may look bad)

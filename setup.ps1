@@ -252,9 +252,9 @@ try {
         foreach ($f in Get-ChildItem $cfgSrc -Recurse -File) {
             $rel = $f.FullName.Substring($cfgSrc.Length + 1)
             $dst = Join-Path $cfgDst $rel
-            # Les configs "client" (affichage, HUD...) ne sont copiees qu'a la 1re installation
+            # Les configs "client" (affichage, HUD...) et Distant Horizons ne sont copiees qu'a la 1re installation
             # pour ne pas ecraser les reglages perso de chacun.
-            if ($rel -match 'client' -and (Test-Path -LiteralPath $dst)) { continue }
+            if ($rel -match 'client|DistantHorizons' -and (Test-Path -LiteralPath $dst)) { continue }
             New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
             Copy-Item -LiteralPath $f.FullName $dst -Force
         }
@@ -285,10 +285,7 @@ try {
     Step "6. Profil du launcher"
     $ramGB = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
     $alloc = if ($ramGB -ge 30) { 10 } elseif ($ramGB -ge 15) { 6 } elseif ($ramGB -ge 7) { 4 } else { 2 }
-    $jvm = "-Xms${alloc}G -Xmx${alloc}G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 " +
-           "-XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 " +
-           "-XX:G1ReservePercent=20 -XX:MaxTenuringThreshold=1"
-    if ($alloc -ge 4) { $jvm += " -XX:G1HeapRegionSize=8M" }
+    $jvm = "-Xms${alloc}G -Xmx${alloc}G -XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+DisableExplicitGC -XX:+ParallelRefProcEnabled"
 
     $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
     foreach ($profiles in $profileFiles) {
