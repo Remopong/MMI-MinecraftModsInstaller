@@ -18,6 +18,7 @@
 		#Use this config to turn allow supplementaries to replace all items tagged as #supplementaries:ropes with supplementaries own rope or turn them to air instead. This is applied to all loot tables (chests and drops)
 		#Allowed Values: REPLACE, NONE, REMOVE
 		replace_in_loot_tables = "NONE"
+		broken_by_arrows = true
 
 	[functional.jar]
 		enabled = true
@@ -350,9 +351,6 @@
 		allow_enderpearls = false
 
 	[tools.antique_ink]
-		enabled = true
-
-	[tools.orichalcum]
 		enabled = true
 
 	[tools.enchantments]

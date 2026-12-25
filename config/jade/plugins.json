@@ -104,6 +104,10 @@
     "crafting_monitor": true,
     "part_name": true
   },
+  "dotea": {
+    "material": true,
+    "painted_stone_contents": true
+  },
   "jadeaddons": {
     "equipment_requirement": ""
   },

@@ -1,7 +1,7 @@
 {
     "minecraft":  "1.21.1",
     "neoforge":  "21.1.262",
-    "generated":  "2026-11-25 22:32",
+    "generated":  "2026-12-25 15:12",
     "mods":  [
                  {
                      "name":  "Security Craft",
@@ -33,10 +33,17 @@
                  },
                  {
                      "name":  "Additional Lanterns",
-                     "file":  "additionallanterns-1.1.2-neoforge-mc1.21.jar",
-                     "url":  "https://edge.forgecdn.net/files/6770/129/additionallanterns-1.1.2-neoforge-mc1.21.jar",
-                     "size":  3041170,
-                     "sha1":  "0969eabc4cb24e72d1803ec9a361b177df81a9c6"
+                     "file":  "additionallanterns-1.2.0-neoforge-mc1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/10473/596/additionallanterns-1.2.0-neoforge-mc1.21.jar",
+                     "size":  3071820,
+                     "sha1":  "2e6ea5df99400fbf5d82e344daa89f9289e8d1dc"
+                 },
+                 {
+                     "name":  "AE2Colonies (Applied Energistics 2 × MineColonies)",
+                     "file":  "ae2colonies-1.2.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/9253/782/ae2colonies-1.2.4.jar",
+                     "size":  1957474,
+                     "sha1":  "74665965bc44ce1f12cefb78127cbd7bdb000262"
                  },
                  {
                      "name":  "AE2 JEI Integration",
@@ -68,10 +75,10 @@
                  },
                  {
                      "name":  "Amendments",
-                     "file":  "amendments-1.21-2.2.7-neoforge.jar",
-                     "url":  "https://edge.forgecdn.net/files/9388/448/amendments-1.21-2.2.7-neoforge.jar",
-                     "size":  1212703,
-                     "sha1":  "f8db6e9b5610fab90a7c545c374feb9140fc7832"
+                     "file":  "amendments-1.21-2.3.7-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10420/494/amendments-1.21-2.3.7-neoforge.jar",
+                     "size":  1257256,
+                     "sha1":  "33e4f9052ea1110c628a6b16cea73c9934b6a43e"
                  },
                  {
                      "name":  "Another Furniture",
@@ -103,10 +110,10 @@
                  },
                  {
                      "name":  "Applied Energistics 2",
-                     "file":  "appliedenergistics2-19.2.19.jar",
-                     "url":  "https://edge.forgecdn.net/files/9519/988/appliedenergistics2-19.2.19.jar",
-                     "size":  8238387,
-                     "sha1":  "aa28d9d98d400fa9a191456bb14a433a3a2f6bfc"
+                     "file":  "appliedenergistics2-19.2.20.jar",
+                     "url":  "https://edge.forgecdn.net/files/9676/922/appliedenergistics2-19.2.20.jar",
+                     "size":  8242323,
+                     "sha1":  "6ea9ea3e1c036a1f036173f3f38d4f7badaf1d28"
                  },
                  {
                      "name":  "Architectury API",
@@ -145,17 +152,17 @@
                  },
                  {
                      "name":  "BaguetteLib",
-                     "file":  "baguettelib-1.21.1-NeoForge-2.0.7.jar",
-                     "url":  "https://edge.forgecdn.net/files/8887/463/baguettelib-1.21.1-NeoForge-2.0.7.jar",
-                     "size":  85738,
-                     "sha1":  "3f4d8f7548a71a93ac60feefad0722d92a42d4bd"
+                     "file":  "baguettelib-1.21.1-NeoForge-2.0.9.jar",
+                     "url":  "https://edge.forgecdn.net/files/10406/611/baguettelib-1.21.1-NeoForge-2.0.9.jar",
+                     "size":  84920,
+                     "sha1":  "21634e410ea4e5139ada90354fd8a84cf1b81ac0"
                  },
                  {
                      "name":  "Balm",
-                     "file":  "balm-neoforge-1.21.1-21.0.67.jar",
-                     "url":  "https://edge.forgecdn.net/files/9406/246/balm-neoforge-1.21.1-21.0.67.jar",
-                     "size":  786010,
-                     "sha1":  "68c95ca8a6a87d26199d43ff6978bc94949329e3"
+                     "file":  "balm-neoforge-1.21.1-21.0.68.jar",
+                     "url":  "https://edge.forgecdn.net/files/10032/224/balm-neoforge-1.21.1-21.0.68.jar",
+                     "size":  786009,
+                     "sha1":  "be8a1146d9d551edb115096c3045711360775fb0"
                  },
                  {
                      "name":  "Beautify!",
@@ -191,6 +198,13 @@
                      "url":  "https://edge.forgecdn.net/files/7404/415/better-compatability-checker-neoforge-21.1.8.jar",
                      "size":  25085,
                      "sha1":  "186ba3fbacacb0ce93b9c5a5ddca28799c1577cb"
+                 },
+                 {
+                     "name":  "BlockUI",
+                     "file":  "blockui-1.0.209-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/7541/336/blockui-1.0.209-1.21.1.jar",
+                     "size":  468001,
+                     "sha1":  "01cba16a7d71521b81d791a07740464e6d70d0a6"
                  },
                  {
                      "name":  "Bookshelf",
@@ -271,10 +285,10 @@
                  },
                  {
                      "name":  "Cloth Config API (Fabric/Forge/NeoForge)",
-                     "file":  "cloth-config-15.0.140-neoforge.jar",
-                     "url":  "https://edge.forgecdn.net/files/5729/127/cloth-config-15.0.140-neoforge.jar",
-                     "size":  1163890,
-                     "sha1":  "c3e5733ba4503b102589a026000fd5ce0212f6f2"
+                     "file":  "cloth-config-15.0.166-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10271/212/cloth-config-15.0.166-neoforge.jar",
+                     "size":  1164704,
+                     "sha1":  "f884a24fd4ff2f6ad94bc6524e5a03611f4eeb28"
                  },
                  {
                      "name":  "Clumps",
@@ -289,6 +303,13 @@
                      "url":  "https://edge.forgecdn.net/files/7186/943/cobweb-neoforge-1.21-1.4.0.jar",
                      "size":  410948,
                      "sha1":  "5ae5dbf4184a62b9ff5bd31f6f8ba62943dd197d"
+                 },
+                 {
+                     "name":  "Colony Lifts – A Create + MineColonies Addon",
+                     "file":  "colonylifts-1.1.2.jar",
+                     "url":  "https://edge.forgecdn.net/files/8832/686/colonylifts-1.1.2.jar",
+                     "size":  68896,
+                     "sha1":  "3972aefc0aafd382452f229894eb65b6b79be9da"
                  },
                  {
                      "name":  "Comforts",
@@ -313,17 +334,17 @@
                  },
                  {
                      "name":  "Construction Sticks",
-                     "file":  "ConstructionSticks-1.21.1-1.5.0.jar",
-                     "url":  "https://edge.forgecdn.net/files/8763/707/ConstructionSticks-1.21.1-1.5.0.jar",
-                     "size":  264738,
-                     "sha1":  "acd28b0d7147f55ec8590cef3d58add764543498"
+                     "file":  "ConstructionSticks-1.21.1-1.5.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10062/952/ConstructionSticks-1.21.1-1.5.1.jar",
+                     "size":  264755,
+                     "sha1":  "9702e629917670558e4a8fbbd79ae2824c8a1c40"
                  },
                  {
                      "name":  "Controlling",
-                     "file":  "Controlling-neoforge-1.21.1-19.0.5.jar",
-                     "url":  "https://edge.forgecdn.net/files/6368/976/Controlling-neoforge-1.21.1-19.0.5.jar",
-                     "size":  77555,
-                     "sha1":  "8a34424fc1428778be2fdbfa4da67b21b70bcbfe"
+                     "file":  "Controlling-neoforge-1.21.1-19.0.7.jar",
+                     "url":  "https://edge.forgecdn.net/files/9874/881/Controlling-neoforge-1.21.1-19.0.7.jar",
+                     "size":  77540,
+                     "sha1":  "64b06920d5af018ae39f95fb32543e25f620e093"
                  },
                  {
                      "name":  "Create: Copycats+",
@@ -383,10 +404,10 @@
                  },
                  {
                      "name":  "create aeronautics：toolgun",
-                     "file":  "create_aeronautics_toolgun-0.3.9.jar",
-                     "url":  "https://edge.forgecdn.net/files/9472/360/create_aeronautics_toolgun-0.3.9.jar",
-                     "size":  1970035,
-                     "sha1":  "c85b8623a4724354d4536857941ae2b1d09209cc"
+                     "file":  "create_aeronautics_toolgun-0.4.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/10359/199/create_aeronautics_toolgun-0.4.0.jar",
+                     "size":  1988320,
+                     "sha1":  "e16ea7a030769bdc9e4c692d95a0c65aaeaebe8c"
                  },
                  {
                      "name":  "Create Aeronautics: Transmission \u0026 Linkage",
@@ -425,17 +446,17 @@
                  },
                  {
                      "name":  "Create: Flight Control",
-                     "file":  "create_flight_control-neoforge-0.8.3.jar",
-                     "url":  "https://edge.forgecdn.net/files/9313/228/create_flight_control-neoforge-0.8.3.jar",
-                     "size":  5700878,
-                     "sha1":  "6efa89db07e45fe8687e8d1abe8ca284d3fb1630"
+                     "file":  "create_flight_control-neoforge-0.9.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10431/749/create_flight_control-neoforge-0.9.1.jar",
+                     "size":  7234799,
+                     "sha1":  "df3c2a801aa4952fc7ebcb449af5f99104b4105a"
                  },
                  {
                      "name":  "Create: Hypertubes",
-                     "file":  "create_hypertube-0.6.0-NEOFORGE.jar",
-                     "url":  "https://edge.forgecdn.net/files/8541/877/create_hypertube-0.6.0-NEOFORGE.jar",
-                     "size":  546142,
-                     "sha1":  "8004b4b3959364609906ea4d7bf409add879a222"
+                     "file":  "create_hypertube-0.6.1-NEOFORGE.jar",
+                     "url":  "https://edge.forgecdn.net/files/9702/624/create_hypertube-0.6.1-NEOFORGE.jar",
+                     "size":  551681,
+                     "sha1":  "c62fb925810ab0b59488d0c43d35fc7301ffc51e"
                  },
                  {
                      "name":  "Create: Curios Jetpack \u0026 Backtank",
@@ -516,17 +537,17 @@
                  },
                  {
                      "name":  "Create Aeronautics",
-                     "file":  "create-aeronautics-bundled-1.21.1-1.3.2.jar",
-                     "url":  "https://edge.forgecdn.net/files/8763/471/create-aeronautics-bundled-1.21.1-1.3.2.jar",
-                     "size":  33123131,
-                     "sha1":  "ddbe9cbc25e8f663218aa1e9fdfc4b99f0e11e4b"
+                     "file":  "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+                     "url":  "https://edge.forgecdn.net/files/9711/672/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+                     "size":  33133981,
+                     "sha1":  "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3"
                  },
                  {
                      "name":  "Create Aeronautics x Curios API Compat",
-                     "file":  "createaeronauticscurios-neoforge-1.21.1-2.3.jar",
-                     "url":  "https://edge.forgecdn.net/files/9076/258/createaeronauticscurios-neoforge-1.21.1-2.3.jar",
-                     "size":  45263,
-                     "sha1":  "cb04ac36f4b542a072c860297dfe8b273228a41c"
+                     "file":  "createaeronauticscurios-neoforge-1.21.1-2.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/10353/413/createaeronauticscurios-neoforge-1.21.1-2.4.jar",
+                     "size":  61647,
+                     "sha1":  "c551a785e4d2d7a905fec490660c291fa2d62517"
                  },
                  {
                      "name":  "Create Aeronautics Lift Patch",
@@ -579,10 +600,10 @@
                  },
                  {
                      "name":  "Create: Fast SchematicCannon",
-                     "file":  "CreateFastSchematicCannon-1.4.1-neoforge-1.21.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/7666/279/CreateFastSchematicCannon-1.4.1-neoforge-1.21.1.jar",
-                     "size":  74294,
-                     "sha1":  "c9a7d099468adf6a011c4ce33fca62e1391b8c40"
+                     "file":  "CreateFastSchematicCannon-2.6.3-neoforge-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/9882/715/CreateFastSchematicCannon-2.6.3-neoforge-1.21.1.jar",
+                     "size":  80568,
+                     "sha1":  "3ce89f90d1733c4a93044ef875b3f57534556ab2"
                  },
                  {
                      "name":  "Create: Framed",
@@ -600,10 +621,10 @@
                  },
                  {
                      "name":  "Create Propulsion: Simulated",
-                     "file":  "createpropulsion-1.1.5.jar",
-                     "url":  "https://edge.forgecdn.net/files/8496/246/createpropulsion-1.1.5.jar",
-                     "size":  1707765,
-                     "sha1":  "928e9428ee92d07426c296b04a7fffb1e737e290"
+                     "file":  "createpropulsion-2.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/9949/658/createpropulsion-2.1.jar",
+                     "size":  2185379,
+                     "sha1":  "102e89bb34be37f7e856d8f27903bcb67d08dc8e"
                  },
                  {
                      "name":  "Create: More Sand Papers",
@@ -614,10 +635,10 @@
                  },
                  {
                      "name":  "Create Stuff \u0027N Additions",
-                     "file":  "create-stuff-additions1.21.1_v2.1.4b.jar",
-                     "url":  "https://edge.forgecdn.net/files/8664/66/create-stuff-additions1.21.1_v2.1.4b.jar",
-                     "size":  1347181,
-                     "sha1":  "246915560f74b92e0186c22da26be8995380c443"
+                     "file":  "create-stuff-additions_neoforge-1.21.1_v2.1.5a.jar",
+                     "url":  "https://edge.forgecdn.net/files/9968/955/create-stuff-additions_neoforge-1.21.1_v2.1.5a.jar",
+                     "size":  1075620,
+                     "sha1":  "20b78216fcc33c0b3e7fc4b572c7d3c0cb07a26c"
                  },
                  {
                      "name":  "Create: Transmission!",
@@ -628,24 +649,24 @@
                  },
                  {
                      "name":  "CreativeCore",
-                     "file":  "CreativeCore_NEOFORGE_v2.13.54_mc1.21.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/9542/277/CreativeCore_NEOFORGE_v2.13.54_mc1.21.1.jar",
-                     "size":  1237192,
-                     "sha1":  "07db1f441349db503fc21a146606121747780b7b"
+                     "file":  "CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10385/702/CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar",
+                     "size":  1245678,
+                     "sha1":  "55c1844b44b0e9aebffddee811429d1d06db2778"
                  },
                  {
                      "name":  "Critters and Companions",
-                     "file":  "crittersandcompanions-neoforge-1.21.1-2.7.0.jar",
-                     "url":  "https://edge.forgecdn.net/files/8646/976/crittersandcompanions-neoforge-1.21.1-2.7.0.jar",
-                     "size":  2098079,
-                     "sha1":  "957286bd79fd0b735c2e9619a249dde77292ca06"
+                     "file":  "crittersandcompanions-neoforge-1.21.1-2.7.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10169/585/crittersandcompanions-neoforge-1.21.1-2.7.1.jar",
+                     "size":  2100021,
+                     "sha1":  "ee830e3e94e401d4d2e4ac8d9e65f2f838e7fbb9"
                  },
                  {
                      "name":  "Cupboard",
-                     "file":  "cupboard-1.21.1-4.2.jar",
-                     "url":  "https://edge.forgecdn.net/files/8889/50/cupboard-1.21.1-4.2.jar",
-                     "size":  30517,
-                     "sha1":  "6c2d786a161f49470dad92b2edaefdac38a1e79b"
+                     "file":  "cupboard-1.21.1-4.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/10414/983/cupboard-1.21.1-4.4.jar",
+                     "size":  30530,
+                     "sha1":  "2a2edafd91e922b76ef976a7edefa66f3aaa6f5f"
                  },
                  {
                      "name":  "Curios API",
@@ -663,10 +684,10 @@
                  },
                  {
                      "name":  "Dawn of Time: Extra Additions",
-                     "file":  "dawn-of-time-extra-additions-neoforge-1.21.1-1.0.3.jar",
-                     "url":  "https://edge.forgecdn.net/files/9016/201/dawn-of-time-extra-additions-neoforge-1.21.1-1.0.3.jar",
-                     "size":  14469799,
-                     "sha1":  "ca814f9015a1f7d0dcc2a29ed998d2fa330d72fa"
+                     "file":  "dawn-of-time-extra-additions-neoforge-1.21.1-1.0.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/10111/377/dawn-of-time-extra-additions-neoforge-1.21.1-1.0.4.jar",
+                     "size":  8440169,
+                     "sha1":  "27920a0a55a405c9deb47bf86314384fc942ff5c"
                  },
                  {
                      "name":  "Diagonal Fences",
@@ -698,10 +719,10 @@
                  },
                  {
                      "name":  "Distant Horizons: A Level of Detail mod",
-                     "file":  "DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar",
-                     "url":  "https://edge.forgecdn.net/files/9004/764/DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar",
-                     "size":  28289212,
-                     "sha1":  "4357b4d19fab818780c94f0e43dad1cc931634b2"
+                     "file":  "DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10567/583/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+                     "size":  30336220,
+                     "sha1":  "796018fcae060183766e11ae803f8064c722b9e3"
                  },
                  {
                      "name":  "Create: Dreams n\u0027 Desires",
@@ -716,6 +737,13 @@
                      "url":  "https://edge.forgecdn.net/files/6189/476/do_a_barrel_roll-neoforge-3.7.3%2b1.21.jar",
                      "size":  465787,
                      "sha1":  "6a3cc7dc17fb701087a9705b06d75d9bb5f09065"
+                 },
+                 {
+                     "name":  "Domum Ornamentum",
+                     "file":  "domum-ornamentum-1.0.231-main.jar",
+                     "url":  "https://edge.forgecdn.net/files/7789/217/domum-ornamentum-1.0.231-main.jar",
+                     "size":  1143596,
+                     "sha1":  "a8ec9660788133676fd440ce6998d813184cd486"
                  },
                  {
                      "name":  "Dawn of Time: Beyond Vanilla",
@@ -789,17 +817,17 @@
                  },
                  {
                      "name":  "Energized Power",
-                     "file":  "energizedpower-3.0.10-1.21.1-neoforge.jar",
-                     "url":  "https://edge.forgecdn.net/files/9636/277/energizedpower-3.0.10-1.21.1-neoforge.jar",
-                     "size":  6214239,
-                     "sha1":  "186d6cbaa0b2139bc08ca6be75e6a9a95630b3f4"
+                     "file":  "energizedpower-3.0.17-1.21.1-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10597/66/energizedpower-3.0.17-1.21.1-neoforge.jar",
+                     "size":  6205602,
+                     "sha1":  "f8475e4245854ec2d258c2f017111425a55fac48"
                  },
                  {
                      "name":  "Entity Culling Fabric/Forge",
-                     "file":  "entityculling-neoforge-1.12.1-mc1.21.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/9594/31/entityculling-neoforge-1.12.1-mc1.21.1.jar",
-                     "size":  1523607,
-                     "sha1":  "75671869d5991e7fbeed77f0549501d1368d6f44"
+                     "file":  "entityculling-neoforge-1.12.3-mc1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10144/400/entityculling-neoforge-1.12.3-mc1.21.1.jar",
+                     "size":  1526850,
+                     "sha1":  "70b0e98f8f44c7b2d00d9249a2c88b07ae2cf604"
                  },
                  {
                      "name":  "EvoLoginTimeout",
@@ -817,10 +845,10 @@
                  },
                  {
                      "name":  "[ESC] Extra Special Core",
-                     "file":  "extraspecialcore-2.1.0+1.21.1-neoforge.jar",
-                     "url":  "https://edge.forgecdn.net/files/9304/452/extraspecialcore-2.1.0%2b1.21.1-neoforge.jar",
-                     "size":  4175758,
-                     "sha1":  "2dae64f7d02d390b71cc89a15a979e6bfc619b9e"
+                     "file":  "extraspecialcore-2.1.1-1.21.1-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/9702/818/extraspecialcore-2.1.1-1.21.1-neoforge.jar",
+                     "size":  4176031,
+                     "sha1":  "c6b3b89b5b7b926de44060bf692bc0932b487d61"
                  },
                  {
                      "name":  "[ESH] Extra Special Hub",
@@ -838,10 +866,10 @@
                  },
                  {
                      "name":  "Extreme sound muffler - (Neo)Forge",
-                     "file":  "ExtremeSoundMuffler-3.57_NeoForge-1.21.jar",
-                     "url":  "https://edge.forgecdn.net/files/9039/351/ExtremeSoundMuffler-3.57_NeoForge-1.21.jar",
-                     "size":  270493,
-                     "sha1":  "c9f51a7a057230ae06ca1e830cad2752dcbfd08b"
+                     "file":  "ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10188/149/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar",
+                     "size":  223299,
+                     "sha1":  "0d2e6049fd1e4c3ae298754cd9cd63a35682e9f2"
                  },
                  {
                      "name":  "Fantasy Armor (Medieval Series)",
@@ -908,17 +936,17 @@
                  },
                  {
                      "name":  "FTB Chunks (NeoForge)",
-                     "file":  "ftb-chunks-neoforge-2101.1.24.jar",
-                     "url":  "https://edge.forgecdn.net/files/9594/476/ftb-chunks-neoforge-2101.1.24.jar",
-                     "size":  671431,
-                     "sha1":  "f0d48143cc80918cf632a4c14c3ca3e974ed0457"
+                     "file":  "ftb-chunks-neoforge-2101.1.25.jar",
+                     "url":  "https://edge.forgecdn.net/files/10122/163/ftb-chunks-neoforge-2101.1.25.jar",
+                     "size":  671428,
+                     "sha1":  "41188aab15ee24572ed045e3af9ff49732fae227"
                  },
                  {
                      "name":  "FTB Library (NeoForge)",
-                     "file":  "ftb-library-neoforge-2101.1.40.jar",
-                     "url":  "https://edge.forgecdn.net/files/9650/381/ftb-library-neoforge-2101.1.40.jar",
-                     "size":  1643436,
-                     "sha1":  "e5f24391a447754dbc6d37d866981f47d67bb664"
+                     "file":  "ftb-library-neoforge-2101.1.41.jar",
+                     "url":  "https://edge.forgecdn.net/files/10116/940/ftb-library-neoforge-2101.1.41.jar",
+                     "size":  1709635,
+                     "sha1":  "74f01c5288fa370996e18260597b46ec58bc4c55"
                  },
                  {
                      "name":  "FTB Teams (NeoForge)",
@@ -936,10 +964,10 @@
                  },
                  {
                      "name":  "Fusion (Connected Textures)",
-                     "file":  "fusion-1.3.16-neoforge-mc1.21.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/9070/353/fusion-1.3.16-neoforge-mc1.21.1.jar",
-                     "size":  947335,
-                     "sha1":  "c3cd7c2718583aa5a12e8502c6b92e050bad0c19"
+                     "file":  "fusion-1.3.18.1-neoforge-mc1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10557/525/fusion-1.3.18.1-neoforge-mc1.21.1.jar",
+                     "size":  952690,
+                     "sha1":  "1a5718e18098e87f33956828f818d12c062ecca4"
                  },
                  {
                      "name":  "Fzzy Config",
@@ -950,17 +978,17 @@
                  },
                  {
                      "name":  "Create Aeronautics: Gadgets \u0026 Gizmos",
-                     "file":  "gadgets-and-gizmos-bundled-2.0-pre-release-4.jar",
-                     "url":  "https://edge.forgecdn.net/files/9260/191/gadgets-and-gizmos-bundled-2.0-pre-release-4.jar",
-                     "size":  36464232,
-                     "sha1":  "935ffdc6696ed9e00817d87859b9175a5d14fcc1"
+                     "file":  "gadgets-and-gizmos-bundled-2.2.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/10448/926/gadgets-and-gizmos-bundled-2.2.4.jar",
+                     "size":  86256606,
+                     "sha1":  "1549f68caa706afdfe5161e52e1701b237f139ed"
                  },
                  {
                      "name":  "GeckoLib",
-                     "file":  "geckolib-neoforge-1.21.1-4.9.3.jar",
-                     "url":  "https://edge.forgecdn.net/files/8893/490/geckolib-neoforge-1.21.1-4.9.3.jar",
-                     "size":  634531,
-                     "sha1":  "5cfe835472a5c5457ae9ac192d9d7b317454d5ac"
+                     "file":  "geckolib-neoforge-1.21.1-4.9.6.jar",
+                     "url":  "https://edge.forgecdn.net/files/9939/3/geckolib-neoforge-1.21.1-4.9.6.jar",
+                     "size":  639024,
+                     "sha1":  "56a92ca535021e7ebcc55c51617500d708416ca0"
                  },
                  {
                      "name":  "GuideME",
@@ -1069,17 +1097,17 @@
                  },
                  {
                      "name":  "Just Enough Items (JEI)",
-                     "file":  "jei-1.21.1-neoforge-19.64.0.455.jar",
-                     "url":  "https://edge.forgecdn.net/files/9205/121/jei-1.21.1-neoforge-19.64.0.455.jar",
-                     "size":  2375741,
-                     "sha1":  "f6d6fc08d54c40752926b570a2220471e8c45c1a"
+                     "file":  "jei-1.21.1-neoforge-19.76.1.484.jar",
+                     "url":  "https://edge.forgecdn.net/files/9882/346/jei-1.21.1-neoforge-19.76.1.484.jar",
+                     "size":  7104181,
+                     "sha1":  "fddcd847175d82282d6f406c9efa3ff1a95b71de"
                  },
                  {
                      "name":  "JourneyMap",
-                     "file":  "journeymap-neoforge-1.21.1-6.0.9.jar",
-                     "url":  "https://edge.forgecdn.net/files/8923/668/journeymap-neoforge-1.21.1-6.0.9.jar",
-                     "size":  4320499,
-                     "sha1":  "3a5c86e620a7d5aa53b6e42ca4a1577bbba1d332"
+                     "file":  "journeymap-neoforge-1.21.1-6.0.11.jar",
+                     "url":  "https://edge.forgecdn.net/files/10140/858/journeymap-neoforge-1.21.1-6.0.11.jar",
+                     "size":  4343288,
+                     "sha1":  "aadce29735396d33d7efdf8713d5d740f8aa48cf"
                  },
                  {
                      "name":  "Just Enough Beacons Reforged [Forge | Fabric | NeoForge]",
@@ -1090,10 +1118,10 @@
                  },
                  {
                      "name":  "Kiwi 🥝 (Neo/Forge)",
-                     "file":  "Kiwi-1.21.1-NeoForge-15.8.7.jar",
-                     "url":  "https://edge.forgecdn.net/files/8423/62/Kiwi-1.21.1-NeoForge-15.8.7.jar",
-                     "size":  1539578,
-                     "sha1":  "d5c1d9f814bf146459f6e5e169c744c3e5bc184e"
+                     "file":  "Kiwi-1.21.1-NeoForge-15.8.9.jar",
+                     "url":  "https://edge.forgecdn.net/files/9975/988/Kiwi-1.21.1-NeoForge-15.8.9.jar",
+                     "size":  1540731,
+                     "sha1":  "493b80073c2effffccf35c9e302bf99db9c84a1c"
                  },
                  {
                      "name":  "Konkrete",
@@ -1132,31 +1160,31 @@
                  },
                  {
                      "name":  "Create: Loconautics",
-                     "file":  "loconautics-0.1.3BETA.jar",
-                     "url":  "https://edge.forgecdn.net/files/9627/28/loconautics-0.1.3BETA.jar",
-                     "size":  4614886,
-                     "sha1":  "c37063f3002e85d1a65d35705f123e7df1e9c5af"
+                     "file":  "loconautics-0.1.5BETA.jar",
+                     "url":  "https://edge.forgecdn.net/files/10582/721/loconautics-0.1.5BETA.jar",
+                     "size":  6447024,
+                     "sha1":  "faee1b1be2404976b6cc5857432afa0a2752cd97"
                  },
                  {
                      "name":  "Lootr (Forge \u0026 NeoForge)",
-                     "file":  "lootr-neoforge-1.21.1-1.11.38.127.jar",
-                     "url":  "https://edge.forgecdn.net/files/8968/561/lootr-neoforge-1.21.1-1.11.38.127.jar",
-                     "size":  1075929,
-                     "sha1":  "7a305b581abd90e1a8b7c1bb5eb4511d2653aa58"
+                     "file":  "lootr-neoforge-1.21.1-1.11.38.128.jar",
+                     "url":  "https://edge.forgecdn.net/files/10428/478/lootr-neoforge-1.21.1-1.11.38.128.jar",
+                     "size":  1177461,
+                     "sha1":  "29c6b2b42aa3e6b6fd5df8a9277871185c859fd6"
                  },
                  {
                      "name":  "Lychee (Neo/Forge)",
-                     "file":  "Lychee-1.21.1-NeoForge-6.7.3.jar",
-                     "url":  "https://edge.forgecdn.net/files/9467/621/Lychee-1.21.1-NeoForge-6.7.3.jar",
-                     "size":  1038670,
-                     "sha1":  "7fe1e553c093b61b1b3e427076a01207e146bc3b"
+                     "file":  "Lychee-1.21.1-NeoForge-6.7.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/10023/61/Lychee-1.21.1-NeoForge-6.7.4.jar",
+                     "size":  1039387,
+                     "sha1":  "d24fd0f2b8a72a3bcaf6233cd600323e27a2fe66"
                  },
                  {
                      "name":  "Mahou Tsukai",
-                     "file":  "mahoutsukai-1.21.1-v1.36.31.jar",
-                     "url":  "https://edge.forgecdn.net/files/9396/719/mahoutsukai-1.21.1-v1.36.31.jar",
-                     "size":  5131117,
-                     "sha1":  "f08478d0a4ca206b9ca7c298910567515440bcb7"
+                     "file":  "mahoutsukai-1.21.1-v1.36.32.jar",
+                     "url":  "https://edge.forgecdn.net/files/10453/202/mahoutsukai-1.21.1-v1.36.32.jar",
+                     "size":  5131438,
+                     "sha1":  "9b47e64c67c76206461d47041ca0ed34d8c00640"
                  },
                  {
                      "name":  "Mapper Base",
@@ -1188,17 +1216,17 @@
                  },
                  {
                      "name":  "Mekanism",
-                     "file":  "Mekanism-1.21.1-10.7.19.85.jar",
-                     "url":  "https://edge.forgecdn.net/files/7904/58/Mekanism-1.21.1-10.7.19.85.jar",
-                     "size":  11976009,
-                     "sha1":  "b78945c40cfe7640408f3fd1e44da385a8c8b805"
+                     "file":  "Mekanism-1.21.1-10.7.20.86.jar",
+                     "url":  "https://edge.forgecdn.net/files/10477/457/Mekanism-1.21.1-10.7.20.86.jar",
+                     "size":  12206554,
+                     "sha1":  "31b576663b23fd42173eae2bb1a934d928d8adac"
                  },
                  {
                      "name":  "Mekanism Generators",
-                     "file":  "MekanismGenerators-1.21.1-10.7.19.85.jar",
-                     "url":  "https://edge.forgecdn.net/files/7904/61/MekanismGenerators-1.21.1-10.7.19.85.jar",
-                     "size":  1114598,
-                     "sha1":  "44c4d8006597580ff7e4101b5a22f7b426cdcaf6"
+                     "file":  "MekanismGenerators-1.21.1-10.7.20.86.jar",
+                     "url":  "https://edge.forgecdn.net/files/10477/463/MekanismGenerators-1.21.1-10.7.20.86.jar",
+                     "size":  1151100,
+                     "sha1":  "9ebbbbee7cba304cb50ab6f249ad173fc3ba8921"
                  },
                  {
                      "name":  "Melody",
@@ -1209,17 +1237,24 @@
                  },
                  {
                      "name":  "MezzConfig",
-                     "file":  "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
-                     "url":  "https://edge.forgecdn.net/files/9527/937/mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
-                     "size":  347249,
-                     "sha1":  "2382e29c9a0f44d4f4b9baa4cb3f6a356e048e60"
+                     "file":  "mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+                     "url":  "https://edge.forgecdn.net/files/10459/378/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+                     "size":  347841,
+                     "sha1":  "1253984011719f6b2f34836b68c0fd0bfbba96dd"
+                 },
+                 {
+                     "name":  "MineColonies",
+                     "file":  "minecolonies-1.1.1448-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10458/0/minecolonies-1.1.1448-1.21.1.jar",
+                     "size":  77967051,
+                     "sha1":  "719404c462450d50c82935823192b5321eb30091"
                  },
                  {
                      "name":  "ModernFix",
-                     "file":  "modernfix-neoforge-5.27.27+mc1.21.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/9309/399/modernfix-neoforge-5.27.27%2bmc1.21.1.jar",
-                     "size":  614138,
-                     "sha1":  "52c008540c7dc2cc451f7e939a885d7462c9ae72"
+                     "file":  "modernfix-neoforge-5.29.1-mc1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10566/606/modernfix-neoforge-5.29.1-mc1.21.1.jar",
+                     "size":  633064,
+                     "sha1":  "43820cc4c44b75bd3b932adb8452ae4d553a29c0"
                  },
                  {
                      "name":  "Create: Molten Vents",
@@ -1237,10 +1272,10 @@
                  },
                  {
                      "name":  "Moonlight Lib",
-                     "file":  "moonlight-1.21.1-3.8.3-neoforge.jar",
-                     "url":  "https://edge.forgecdn.net/files/9519/534/moonlight-1.21.1-3.8.3-neoforge.jar",
-                     "size":  2327347,
-                     "sha1":  "046821d548a1269164c792bab46d55798085c285"
+                     "file":  "moonlight-1.21.1-3.9.7-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10546/788/moonlight-1.21.1-3.9.7-neoforge.jar",
+                     "size":  2394080,
+                     "sha1":  "54524dfe517241d70a1702b39c1da881cfc3cdc4"
                  },
                  {
                      "name":  "MoreBeeInfo",
@@ -1276,6 +1311,13 @@
                      "url":  "https://edge.forgecdn.net/files/5637/846/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
                      "size":  73938,
                      "sha1":  "6dae57f4f50f7808d2ed9a18f6cd1c0d4640c6bc"
+                 },
+                 {
+                     "name":  "Multi-Piston",
+                     "file":  "multipiston-1.2.58-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/7097/877/multipiston-1.2.58-1.21.1.jar",
+                     "size":  34139,
+                     "sha1":  "2b63be739da24247328e4052ec91c928230d0390"
                  },
                  {
                      "name":  "My Nether\u0027s Delight",
@@ -1314,10 +1356,10 @@
                  },
                  {
                      "name":  "Particular ✨ Reforged",
-                     "file":  "particular-1.21.1-NeoForge-1.6.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/9595/392/particular-1.21.1-NeoForge-1.6.1.jar",
-                     "size":  398461,
-                     "sha1":  "9f87c480939ebaca453ff22414e37afdd37579a1"
+                     "file":  "particular-1.21.1-NeoForge-1.6.3.jar",
+                     "url":  "https://edge.forgecdn.net/files/10406/989/particular-1.21.1-NeoForge-1.6.3.jar",
+                     "size":  408066,
+                     "sha1":  "969f211007ccf9474a3e148aefb6b1df4f178e8b"
                  },
                  {
                      "name":  "Patchouli",
@@ -1328,10 +1370,10 @@
                  },
                  {
                      "name":  "Create: Sound of Steam",
-                     "file":  "pipeorgans-0.9.2.1+1.21.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/9277/58/pipeorgans-0.9.2.1%2b1.21.1.jar",
-                     "size":  7132757,
-                     "sha1":  "823be9b57775ec7898a7e6d70c01bcdf77d2c3b3"
+                     "file":  "pipeorgans-0.9.2.2-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10078/534/pipeorgans-0.9.2.2-1.21.1.jar",
+                     "size":  7136821,
+                     "sha1":  "b6e3da206c0421b099a326a8400c8d06cbfc2f14"
                  },
                  {
                      "name":  "Placebo",
@@ -1342,10 +1384,10 @@
                  },
                  {
                      "name":  "Pottery (Additional Pots)",
-                     "file":  "pottery-1.0.2a-neoforge-mc1.21.jar",
-                     "url":  "https://edge.forgecdn.net/files/5691/922/pottery-1.0.2a-neoforge-mc1.21.jar",
-                     "size":  696246,
-                     "sha1":  "7db7a3a63e7db18d3f425e219e6f8dd0a690c635"
+                     "file":  "pottery-1.1.0-neoforge-mc1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/10201/343/pottery-1.1.0-neoforge-mc1.21.jar",
+                     "size":  626586,
+                     "sha1":  "d00fbf6e33b89d0bd13d193570d3f9d3631a7f59"
                  },
                  {
                      "name":  "Create: Power Chip",
@@ -1425,18 +1467,18 @@
                      "sha1":  "ec2e4996f8bee8714173e603e379fef8a6901765"
                  },
                  {
-                     "name":  "Create Stuff \u0027N Additions x Sable \u0026 Aeronautics Compat",
-                     "file":  "sable_sa_compat-1.0.4.jar",
-                     "url":  "https://edge.forgecdn.net/files/9000/433/sable_sa_compat-1.0.4.jar",
-                     "size":  34881,
-                     "sha1":  "a7c03400abd7b0ff4d56f3c9a7fa19ee22094ab8"
+                     "name":  "Ruminate",
+                     "file":  "ruminate-0.7.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10248/201/ruminate-0.7.1.jar",
+                     "size":  138355,
+                     "sha1":  "ba0eb992acf8a3314e1248ce1e4dfeac8e42a354"
                  },
                  {
                      "name":  "Sable",
-                     "file":  "sable-neoforge-1.21.1-2.0.6.jar",
-                     "url":  "https://edge.forgecdn.net/files/9043/865/sable-neoforge-1.21.1-2.0.6.jar",
-                     "size":  12986135,
-                     "sha1":  "cf46f7e8c1511f170abcdbee739944f0540549bf"
+                     "file":  "sable-neoforge-1.21.1-2.0.7.jar",
+                     "url":  "https://edge.forgecdn.net/files/10459/668/sable-neoforge-1.21.1-2.0.7.jar",
+                     "size":  13035732,
+                     "sha1":  "862dac46490b223a6fa1b3034a4689161a02a44c"
                  },
                  {
                      "name":  "Sable: Physics Compat",
@@ -1482,17 +1524,24 @@
                  },
                  {
                      "name":  "Sodium/Embeddium Dynamic Lights",
-                     "file":  "sodiumdynamiclights-neoforge-1.0.10-1.21.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/6044/477/sodiumdynamiclights-neoforge-1.0.10-1.21.1.jar",
-                     "size":  299353,
-                     "sha1":  "02e9bc7ba28147cdf2d608ecf4f2c1eab34b4652"
+                     "file":  "sodium_dynamic_lights-2.0.2-1.21.1-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10397/577/sodium_dynamic_lights-2.0.2-1.21.1-neoforge.jar",
+                     "size":  510446,
+                     "sha1":  "39d7d89cf5ed65e9ab3db75362987b3731b148e0"
+                 },
+                 {
+                     "name":  "Sodium/Embeddium Options API",
+                     "file":  "sodium_options_api-2.2.0-1.21.1-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10500/244/sodium_options_api-2.2.0-1.21.1-neoforge.jar",
+                     "size":  404902,
+                     "sha1":  "d1988c2128a189b7392a68582df21ec31bfaba75"
                  },
                  {
                      "name":  "Sodium",
-                     "file":  "sodium-neoforge-0.8.13+mc1.21.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/8756/580/sodium-neoforge-0.8.13%2bmc1.21.1.jar",
-                     "size":  1292934,
-                     "sha1":  "1757289be21ed18db5b0d90703fa3db1b2de5693"
+                     "file":  "sodium-neoforge-0.8.15-mc1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10139/633/sodium-neoforge-0.8.15-mc1.21.1.jar",
+                     "size":  1298426,
+                     "sha1":  "68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e"
                  },
                  {
                      "name":  "project-1748252",
@@ -1510,10 +1559,10 @@
                  },
                  {
                      "name":  "Sophisticated Backpacks",
-                     "file":  "sophisticatedbackpacks-1.21.1-3.26.21.2249.jar",
-                     "url":  "https://edge.forgecdn.net/files/9524/812/sophisticatedbackpacks-1.21.1-3.26.21.2249.jar",
-                     "size":  1265683,
-                     "sha1":  "d8858c4135c4be4b8f9db7454bb0086b40ddae9f"
+                     "file":  "sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
+                     "url":  "https://edge.forgecdn.net/files/10219/337/sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
+                     "size":  1377347,
+                     "sha1":  "d56a2867d3b3ab3823c23b2cbd1e26d123fb0bff"
                  },
                  {
                      "name":  "Sophisticated Backpacks Create Integration",
@@ -1524,10 +1573,10 @@
                  },
                  {
                      "name":  "Sophisticated Core",
-                     "file":  "sophisticatedcore-1.21.1-1.5.38.2484.jar",
-                     "url":  "https://edge.forgecdn.net/files/9651/537/sophisticatedcore-1.21.1-1.5.38.2484.jar",
-                     "size":  1855172,
-                     "sha1":  "4df57272cd26190aede7b32da1d3f49f84e3fbdd"
+                     "file":  "sophisticatedcore-1.21.1-1.5.52.2544.jar",
+                     "url":  "https://edge.forgecdn.net/files/10466/963/sophisticatedcore-1.21.1-1.5.52.2544.jar",
+                     "size":  1888177,
+                     "sha1":  "957a8f34d2c18b0ef74999a8c5f02ed54c081ff7"
                  },
                  {
                      "name":  "spark",
@@ -1535,6 +1584,13 @@
                      "url":  "https://edge.forgecdn.net/files/6225/208/spark-1.10.124-neoforge.jar",
                      "size":  3642581,
                      "sha1":  "9430cc2ab64ff89d698be593769fb9f9ee4efae6"
+                 },
+                 {
+                     "name":  "Create: Split the Atom",
+                     "file":  "sta-0.7.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10309/927/sta-0.7.1.jar",
+                     "size":  12168667,
+                     "sha1":  "06f9c298b34c38c1b6d8c2efe9427d4a77ca3b1b"
                  },
                  {
                      "name":  "Storage Drawers",
@@ -1549,6 +1605,13 @@
                      "url":  "https://edge.forgecdn.net/files/5732/771/StrawStatues-v21.1.0-1.21.1-NeoForge.jar",
                      "size":  313043,
                      "sha1":  "133f187ee682ee71c3db7307b93c572b7951af4b"
+                 },
+                 {
+                     "name":  "Structurize",
+                     "file":  "structurize-1.0.840-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10458/531/structurize-1.0.840-1.21.1.jar",
+                     "size":  1064829,
+                     "sha1":  "8bdb7464d30bf529703e7a78c131ee55c9bb3726"
                  },
                  {
                      "name":  "Studious Keybinds",
@@ -1566,17 +1629,17 @@
                  },
                  {
                      "name":  "SuperMartijn642\u0027s Core Lib",
-                     "file":  "supermartijn642corelib-1.1.26a-neoforge-mc1.21.jar",
-                     "url":  "https://edge.forgecdn.net/files/9447/150/supermartijn642corelib-1.1.26a-neoforge-mc1.21.jar",
-                     "size":  593442,
-                     "sha1":  "519506ced4c9126e1fbb2c7999636eec7d417e39"
+                     "file":  "supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/10459/774/supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar",
+                     "size":  595500,
+                     "sha1":  "9303fe24878856589660173e2696396494ec64a2"
                  },
                  {
                      "name":  "Supplementaries",
-                     "file":  "supplementaries-1.21.1-4.1.2-neoforge.jar",
-                     "url":  "https://edge.forgecdn.net/files/9632/829/supplementaries-1.21.1-4.1.2-neoforge.jar",
-                     "size":  13950948,
-                     "sha1":  "3db306bd16084a6773dc921ff9baed8bbf600f34"
+                     "file":  "supplementaries-1.21.1-4.1.8-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10462/478/supplementaries-1.21.1-4.1.8-neoforge.jar",
+                     "size":  13948218,
+                     "sha1":  "3b52d6c563c7a46ba9abb047a12153cf809e848e"
                  },
                  {
                      "name":  "Create: Timeless and Classics Zero [TaCZ] Unofficial Port",
@@ -1586,11 +1649,18 @@
                      "sha1":  "3468c424e12c4357e1d9b46b2c1e7886fa10c08c"
                  },
                  {
-                     "name":  "[UNOFFICIAL] TaCZ NeoForge Port",
-                     "file":  "tacz-neoforge-1.21.1-1.1.8-hotfix-r7.jar",
-                     "url":  "https://edge.forgecdn.net/files/9027/337/tacz-neoforge-1.21.1-1.1.8-hotfix-r7.jar",
-                     "size":  57247579,
-                     "sha1":  "c6ef4976de69a46c4e267bd7f91c730d2dc43a4e"
+                     "name":  "[TaCZ] Server Optimization",
+                     "file":  "tacz_server_optimization-neoforge-1.21.1-1.0.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/9816/416/tacz_server_optimization-neoforge-1.21.1-1.0.0.jar",
+                     "size":  124610,
+                     "sha1":  "a3cf1921bf8acc0026e41a45e44d2022c95101b2"
+                 },
+                 {
+                     "name":  "[TaCZ] Timeless and Classics Zero Guns",
+                     "file":  "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+                     "url":  "https://edge.forgecdn.net/files/10115/790/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+                     "size":  68563537,
+                     "sha1":  "8237c346cb4c4f5ef34e489d11fca1c4deae0753"
                  },
                  {
                      "name":  "Create: TFMG Community Edition",
@@ -1598,6 +1668,20 @@
                      "url":  "https://edge.forgecdn.net/files/9482/161/tfmg-1.21.1-1.3.3a-community.jar",
                      "size":  5631220,
                      "sha1":  "05869fc36732f40c1a23770208b0b7cb649373a6"
+                 },
+                 {
+                     "name":  "MineColoniesXCreateMod",
+                     "file":  "thesettler_x_create-0.7.2.jar",
+                     "url":  "https://edge.forgecdn.net/files/9061/734/thesettler_x_create-0.7.2.jar",
+                     "size":  1314398,
+                     "sha1":  "df8a951166922e48c1b74516e235db8225a3638c"
+                 },
+                 {
+                     "name":  "Titam Library",
+                     "file":  "titamlib-neoforge-1.21.1-1.0.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/10400/882/titamlib-neoforge-1.21.1-1.0.4.jar",
+                     "size":  51566,
+                     "sha1":  "511f5561b9f6ab46ed835ebabfd29b8b45835f38"
                  },
                  {
                      "name":  "Titanium",
@@ -1612,6 +1696,13 @@
                      "url":  "https://edge.forgecdn.net/files/6751/464/ToastControl-1.21.1-9.0.1.jar",
                      "size":  21079,
                      "sha1":  "33477c2db0479c9be33d1ca3b2fa47cf6c97988c"
+                 },
+                 {
+                     "name":  "TownTalk",
+                     "file":  "towntalk-1.2.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/5653/504/towntalk-1.2.0.jar",
+                     "size":  52301863,
+                     "sha1":  "6866d898938bdde1a17fadee16983c0c6071eac6"
                  },
                  {
                      "name":  "Create: Tracks",
@@ -1629,24 +1720,45 @@
                  },
                  {
                      "name":  "Trash Cans",
-                     "file":  "trashcans-1.1.2-neoforge-mc1.21.jar",
-                     "url":  "https://edge.forgecdn.net/files/9289/326/trashcans-1.1.2-neoforge-mc1.21.jar",
-                     "size":  169363,
-                     "sha1":  "f165900a2a9de539da47ea0609a5c303e4625679"
+                     "file":  "trashcans-1.1.3-neoforge-mc1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/10386/988/trashcans-1.1.3-neoforge-mc1.21.jar",
+                     "size":  173358,
+                     "sha1":  "a44b9b609bf99025d2cd0060aab072ace8ba90e9"
+                 },
+                 {
+                     "name":  "TxniLib",
+                     "file":  "txnilib-2.1.0-1.21.1-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10297/730/txnilib-2.1.0-1.21.1-neoforge.jar",
+                     "size":  718922,
+                     "sha1":  "5e1bf8d61cb1f7af8d13adda8913770066e7ae45"
+                 },
+                 {
+                     "name":  "Veil Bonk",
+                     "file":  "veil_bonk-1.21.1-0.3.4-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10286/423/veil_bonk-1.21.1-0.3.4-neoforge.jar",
+                     "size":  262976,
+                     "sha1":  "d0d54d4fbd364eab35ec26d908ea5bedb7b0f622"
+                 },
+                 {
+                     "name":  "Veil Lib",
+                     "file":  "veil-neoforge-1.21.1-4.6.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10556/889/veil-neoforge-1.21.1-4.6.1.jar",
+                     "size":  3414729,
+                     "sha1":  "6c09e5141a9b2a3a089b94eef6770dd35852c717"
                  },
                  {
                      "name":  "Vista",
-                     "file":  "vista-1.21.1-5.6.9-neoforge.jar",
-                     "url":  "https://edge.forgecdn.net/files/9617/674/vista-1.21.1-5.6.9-neoforge.jar",
-                     "size":  5904041,
-                     "sha1":  "02711c23dbfd171d33634d502bd3ccddde8a94a1"
+                     "file":  "vista-1.21.1-7.1.4-neoforge.jar",
+                     "url":  "https://edge.forgecdn.net/files/10580/723/vista-1.21.1-7.1.4-neoforge.jar",
+                     "size":  6020063,
+                     "sha1":  "9dea55f0284d0e6143d2bf88a6b7609601ecb7ac"
                  },
                  {
                      "name":  "Wakes Reforged",
-                     "file":  "wakes-1.21.1-NeoForge-1.4.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/8657/118/wakes-1.21.1-NeoForge-1.4.1.jar",
-                     "size":  222430,
-                     "sha1":  "e55b63465e733b0faee50c9c336b82a5bca857a8"
+                     "file":  "wakes-1.21.1-NeoForge-1.4.2.jar",
+                     "url":  "https://edge.forgecdn.net/files/10416/519/wakes-1.21.1-NeoForge-1.4.2.jar",
+                     "size":  231224,
+                     "sha1":  "43f067694a257e6ef76784c9f148f42c7bfcccfb"
                  },
                  {
                      "name":  "Warfare Wings",
@@ -1685,10 +1797,10 @@
                  },
                  {
                      "name":  "Waystones",
-                     "file":  "waystones-neoforge-1.21.1-21.1.47.jar",
-                     "url":  "https://edge.forgecdn.net/files/9626/89/waystones-neoforge-1.21.1-21.1.47.jar",
-                     "size":  1254420,
-                     "sha1":  "51c3390c2555416979905f9d1b05ebc1a4de29c8"
+                     "file":  "waystones-neoforge-1.21.1-21.1.48.jar",
+                     "url":  "https://edge.forgecdn.net/files/10031/522/waystones-neoforge-1.21.1-21.1.48.jar",
+                     "size":  1254655,
+                     "sha1":  "0ae4ae9ae6622e9dfca22cf611f995b0d5468919"
                  },
                  {
                      "name":  "Waystones: Sable (Create Aeronautics Addon)",

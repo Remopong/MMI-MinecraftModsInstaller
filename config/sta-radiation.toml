@@ -1,0 +1,256 @@
+#Radiation simulation for Split the Atom
+[general]
+	#Master switch. When off nothing is measured, accumulated or applied.
+	enabled = true
+	#Creative and spectator players are normally immune.
+	affectCreative = false
+	#Server ticks between exposure updates for each player.
+	# Default: 20
+	# Range: 5 ~ 200
+	updateIntervalTicks = 20
+	#Mobs and animals take radiation doses and fall ill like players. Undead, golems and other entities in the sta:radiation_immune entity type tag never do, and those in sta:radiation_resistant are far tougher.
+	affectMobs = true
+	#Server ticks between exposure updates for each mob.
+	# Default: 40
+	# Range: 5 ~ 400
+	mobUpdateIntervalTicks = 40
+	#Ticks in one biological day. Every illness timeline, decay time and recovery rate is expressed in these days, and one radiation hour is a twenty-fourth of it. 24000 is one Minecraft day, so a three week illness takes three Minecraft days of 24000 ticks per day; lower it to compress everything, raise it to stretch it.
+	# Default: 24000
+	# Range: 1200 ~ 2400000
+	ticksPerBiologicalDay = 24000
+	#Long term stochastic effects (malignancy) after high lifetime doses.
+	cancerEnabled = true
+
+#Nuclear fallout produced by detonations
+[fallout]
+	enabled = true
+	#Multiplier on the contaminated radius, which is 120 blocks per cube root of the yield in kilotons.
+	# Default: 1.0
+	# Range: 0.05 ~ 20.0
+	radiusScale = 1.0
+	#Multiplier on every fallout dose rate.
+	# Default: 1.0
+	# Range: 0.0 ~ 1000.0
+	intensityScale = 1.0
+	#Dose rate in Gy/h one hour after the burst at the edge of the fireball for a 15 kt surface burst.
+	# Default: 600.0
+	# Range: 0.0 ~ 1000000.0
+	referenceDoseRate = 600.0
+	#Exponent of the distance law. Higher means the contamination drops off faster.
+	# Default: 2.5
+	# Range: 0.5 ~ 8.0
+	distanceExponent = 2.5
+	#Exponent of the Way-Wigner fallout decay law (dose rate ~ t^-n). 1.2 gives the familiar seven-ten rule.
+	# Default: 1.2
+	# Range: 0.1 ~ 4.0
+	decayExponent = 1.2
+	#Share of the activity carried by long lived isotopes that decay exponentially instead.
+	# Default: 0.0015
+	# Range: 0.0 ~ 1.0
+	longLivedFraction = 0.0015
+	#Half life of the long lived share, in biological days.
+	# Default: 30.0
+	# Range: 1.0 ~ 1000000.0
+	longLivedHalfLifeDays = 30.0
+	#How much further the contamination reaches downwind than upwind. 1 means a circle.
+	# Default: 1.5
+	# Range: 1.0 ~ 4.0
+	windElongation = 1.5
+	#Random angular variation of the contamination, 0 for a smooth shape.
+	# Default: 0.3
+	# Range: 0.0 ~ 0.8
+	angularVariation = 0.3
+	#Most fallout plumes remembered per dimension. The weakest are dropped first.
+	# Default: 48
+	# Range: 1 ~ 4096
+	maxPlumes = 48
+	#A plume is forgotten once its strongest dose rate falls below this, in Gy/h.
+	# Default: 2.0E-5
+	# Range: 0.0 ~ 1.0
+	forgetBelow = 2.0E-5
+	#How fast the falling debris spreads outwards, in blocks per radiation hour. Ground further out stays clean until the fallout gets there, which gives time to take shelter.
+	# Default: 250.0
+	# Range: 1.0 ~ 100000.0
+	arrivalBlocksPerHour = 250.0
+	#Share of freshly inhaled fallout that is radioiodine, which potassium iodide keeps out of the thyroid. It halves every eight biological days as the iodine decays.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	radioiodineShare = 0.5
+	#Blocks of prompt neutron and gamma reach per cube root of the yield in kilotons.
+	# Default: 38.0
+	# Range: 0.0 ~ 1000.0
+	promptRadiusPerScale = 38.0
+	#Unshielded prompt dose in Gy at the centre of the prompt radiation zone.
+	# Default: 12.0
+	# Range: 0.0 ~ 1000.0
+	promptDose = 12.0
+	#External contamination picked up per radiation hour per Gy/h of outdoor fallout.
+	# Default: 0.35
+	# Range: 0.0 ~ 100.0
+	skinDepositPerHour = 0.35
+	#Internal contamination inhaled per radiation hour per Gy/h of outdoor fallout.
+	# Default: 0.01
+	# Range: 0.0 ~ 100.0
+	inhalationPerHour = 0.01
+
+#How matter weakens radiation. Weights are attenuation lengths per block for gamma rays.
+[shielding]
+	# Default: 1.4
+	# Range: 0.01 ~ 20.0
+	gammaPerWeight = 1.4
+	#Beta radiation is weakened this many times faster than gamma.
+	# Default: 6.0
+	# Range: 1.0 ~ 1000.0
+	betaFactor = 6.0
+	#Alpha radiation is weakened this many times faster than gamma.
+	# Default: 60.0
+	# Range: 1.0 ~ 10000.0
+	alphaFactor = 60.0
+	#Neutrons are weakened by this share of the gamma rate.
+	# Default: 0.6
+	# Range: 0.01 ~ 10.0
+	neutronFactor = 0.6
+	#Smallest share of radiation that always gets through scatter and gaps.
+	# Default: 5.0E-4
+	# Range: 0.0 ~ 1.0
+	leakage = 5.0E-4
+	# Default: 0.05
+	# Range: 0.0 ~ 10.0
+	foliageWeight = 0.05
+	# Default: 0.2
+	# Range: 0.0 ~ 10.0
+	glassWeight = 0.2
+	# Default: 0.3
+	# Range: 0.0 ~ 10.0
+	woodWeight = 0.3
+	# Default: 0.6
+	# Range: 0.0 ~ 10.0
+	waterWeight = 0.6
+	# Default: 0.85
+	# Range: 0.0 ~ 10.0
+	earthWeight = 0.85
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	stoneWeight = 1.0
+	# Default: 1.5
+	# Range: 0.0 ~ 10.0
+	concreteWeight = 1.5
+	#Iron, steel, copper and netherite.
+	# Default: 2.2
+	# Range: 0.0 ~ 10.0
+	metalWeight = 2.2
+	#Share of radiation that passes through a shulker box carried in the inventory.
+	# Default: 0.4
+	# Range: 0.0 ~ 1.0
+	carriedContainerTransmission = 0.4
+	# Default: 0.05
+	# Range: 0.0 ~ 1.0
+	wasteDrumTransmission = 0.05
+
+#Radioactive items, blocks and machines
+[sources]
+	itemsAreRadioactive = true
+	blocksAreRadioactive = true
+	#Multiplier on the intensity of every radioactive item.
+	# Default: 1.0
+	# Range: 0.0 ~ 1000.0
+	itemIntensityScale = 1.0
+	#Multiplier on the intensity of every radioactive block and machine.
+	# Default: 1.0
+	# Range: 0.0 ~ 1000.0
+	blockIntensityScale = 1.0
+	#Distance in blocks between the body and an item held in a hand.
+	# Default: 0.45
+	# Range: 0.1 ~ 5.0
+	heldDistance = 0.45
+	#Distance in blocks between the body and an item in the inventory.
+	# Default: 0.65
+	# Range: 0.1 ~ 5.0
+	inventoryDistance = 0.65
+	#Distance in blocks between the body and a worn item.
+	# Default: 0.25
+	# Range: 0.1 ~ 5.0
+	wornDistance = 0.25
+	#Blocks around a player searched for radioactive blocks, containers and dropped items.
+	# Default: 12
+	# Range: 2 ~ 32
+	scanRadius = 12
+	#Most nearby sources counted per update, strongest first.
+	# Default: 64
+	# Range: 4 ~ 1024
+	maxSourcesPerScan = 64
+	#Biological weighting of neutron dose.
+	# Default: 2.0
+	# Range: 0.1 ~ 50.0
+	neutronWeighting = 2.0
+	#Share of a beta emitter's skin dose that reaches the rest of the body.
+	# Default: 0.03
+	# Range: 0.0 ~ 1.0
+	betaWholeBodyShare = 0.03
+
+#Biology of exposure, illness and recovery
+[biology]
+	#Standard deviation of each player's personal sensitivity.
+	# Default: 0.12
+	# Range: 0.0 ~ 0.5
+	sensitivitySpread = 0.12
+	#Biological days a freshly injected marrow stimulant (a G-CSF) needs to reach full strength. It speeds up the regrowth of the marrow and the release of neutrophils.
+	# Default: 0.75
+	# Range: 0.0 ~ 10.0
+	marrowStimulantWarmupDays = 0.75
+	#Multiplier on the strength of every treatment.
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	treatmentEffectiveness = 1.0
+	#Multiplier on how fast marrow, gut lining and skin grow back after radiation damage.
+	# Default: 1.0
+	# Range: 0.1 ~ 20.0
+	recoveryRate = 1.0
+	#Multiplier on how often symptoms flare up.
+	# Default: 1.0
+	# Range: 0.0 ~ 20.0
+	symptomFrequency = 1.0
+	#Multiplier on how quickly infections take hold while neutrophils are low.
+	# Default: 1.0
+	# Range: 0.0 ~ 20.0
+	infectionChance = 1.0
+	#Gy/h of whole body dose per unit of internal contamination.
+	# Default: 0.01
+	# Range: 0.0 ~ 10.0
+	internalDoseRate = 0.01
+	#Effective half life of internal contamination in days.
+	# Default: 20.0
+	# Range: 0.1 ~ 10000.0
+	internalHalfLifeDays = 20.0
+	#How much faster Prussian blue clears internal contamination.
+	# Default: 6.0
+	# Range: 1.0 ~ 100.0
+	chelationBoost = 6.0
+	#Gy/h of skin dose per unit of external contamination.
+	# Default: 0.15
+	# Range: 0.0 ~ 100.0
+	skinDoseRate = 0.15
+	#Gy/h of whole body dose per unit of external contamination.
+	# Default: 0.002
+	# Range: 0.0 ~ 10.0
+	contaminationBodyDoseRate = 0.002
+	#Share of external contamination that falls off by itself per radiation hour.
+	# Default: 0.03
+	# Range: 0.0 ~ 1.0
+	shedPerHour = 0.03
+	#Share of external contamination washed off per second in water or rain.
+	# Default: 0.35
+	# Range: 0.0 ~ 1.0
+	washPerSecond = 0.35
+	#Chance of malignancy per Gy of lifetime dose.
+	# Default: 0.08
+	# Range: 0.0 ~ 10.0
+	cancerRiskPerGy = 0.08
+	#Biological days over which that risk plays out.
+	# Default: 90.0
+	# Range: 1.0 ~ 100000.0
+	cancerWindowDays = 90.0
+	#Biological days after the dose before a malignancy can appear.
+	# Default: 10.0
+	# Range: 0.0 ~ 100000.0
+	cancerLatencyDays = 10.0

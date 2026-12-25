@@ -1,0 +1,10 @@
+#Which ore deposits Split the Atom adds to the world. Turn one off when another mod in the pack already adds that ore. Takes effect for newly generated chunks after a restart.
+[deposits]
+	#Generate uranium deposits.
+	uranium = true
+	#Generate fluorite deposits.
+	fluorite = true
+	#Generate zirconium deposits.
+	zirconium = true
+	#Generate large pegmatite deposits with granite bands and scattered uranium ore.
+	pegmatite = true

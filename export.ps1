@@ -6,7 +6,7 @@
 # Utilisation :
 #   publish.bat                       -> synchronise + commit + push (un double-clic)
 #   export.ps1                        -> synchronise seulement (pour verifier avant de publier)
-#   export.ps1 -Push                  -> synchronise + commit + push si quelque chose a change
+#   export.ps1 -Push                  -> synchronise + commit + push si quelque chose a change, puis annonce Discord
 #   -Instance "C:\...\Instances\X"    -> si l'instance n'est pas MyDATAPACK
 
 param(
@@ -29,6 +29,14 @@ function Git([string]$arguments) {
     $out = cmd /c "git -C `"$repo`" $arguments 2>&1"
     if ($LASTEXITCODE -ne 0) { throw "git $arguments a echoue : $($out -join ' ')" }
     return $out
+}
+
+function Annonce {
+    # Annonce Discord (apercu + validation O/N). Un echec ici ne remet pas en cause la publication.
+    $script = Join-Path (Split-Path $repo) 'DiscordBot\annonce_mmi.py'
+    if (-not (Test-Path $script)) { return }
+    & py -3.13 $script --instance $Instance --repo $repo
+    if ($LASTEXITCODE -ne 0) { Log "Annonce Discord non envoyee (le modpack, lui, est bien publie)." -Warn }
 }
 
 try {
@@ -161,12 +169,13 @@ try {
 
     Git 'add -A' | Out-Null
     $changes = @(Git 'diff --cached --name-only')
-    if ($changes.Count -eq 0) { Log "Aucun changement, rien a publier."; exit 0 }
+    if ($changes.Count -eq 0) { Log "Aucun changement, rien a publier."; Annonce; exit 0 }
 
     Git "commit -q -m `"Sync instance $(Get-Date -Format 'yyyy-MM-dd HH:mm') ($($changes.Count) fichiers)`"" | Out-Null
     Git 'pull -q --rebase origin main' | Out-Null
     Git 'push -q origin main' | Out-Null
     Log "Publie sur GitHub : $($changes.Count) fichier(s) modifie(s). Tes amis n'ont plus qu'a relancer setup.bat."
+    Annonce
 }
 catch {
     Log "ERREUR : $_" -Warn

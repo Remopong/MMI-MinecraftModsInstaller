@@ -7,9 +7,6 @@
 	# Default: 8
 	# Range: 1 ~ 32
 	resolution_scale = 8
-	#How mirror reflections are dispatched. RENDER_TICK_END (default): mirrors are queued and flushed from a top level frame hook, which is guaranteed to run outside any level render and stays safe when other mods render the level recursively. TEXTURE_REFRESH: rides along with the live feed texture refresh instead, one render per visible mirror at the end of the frame. Try TEXTURE_REFRESH if you suspect a timing related rendering glitch.
-	#Allowed Values: TEXTURE_REFRESH, RENDER_TICK_END
-	update_mode = "RENDER_TICK_END"
 	#Smooth the mirror reflection with bilinear texture filtering. Enabled gives a softer, less pixelated reflection; disabled keeps it crisp and pixelated.
 	smooth_reflection = false
 	#How many times per second a mirror re-renders its reflection at most. Throttling and the idle rate below can only lower it. Lowering this will improve performance but make the reflection choppier
@@ -51,6 +48,10 @@
 	# Default: 64
 	# Range: 1 ~ 2048
 	render_distance = 64
+	#Brightness of the light glow coming out of the screen. 0 to disable
+	# Default: 0.0
+	# Range: 0.0 ~ 1.0
+	glow_strength = 0.0
 
 	[television.screen_effects]
 		enabled = true
@@ -120,9 +121,36 @@
 	audio_volume = 1.0
 	#A list of regex which will filter out valid URLs. At least one of these must match for a URL video to work
 	safe_urls = []
+	#Toggle between local FFmpeg driven video loading and WaterMedia mod usage. Requires Watermedia 3 mod. FFmpeg mode has improved visuals and functionality, and likely supports more media types. Watermedia on the other hand supports youtube links. The first mode uses both, prioritizing our local FFmpeg impl and falling back to watermedia on media player links.
+	#Allowed Values: TRY_FFMPEG_FIRST_THEN_VLC, USE_FFMPEG, USE_VLC
+	media_engine = "TRY_FFMPEG_FIRST_THEN_VLC"
 
 [general]
-	#Disables the warning screen shown when Iris is installed without Iris Bonk
-	no_iris_warn_screen = false
 	#Disables the warning screen shown when Veil is installed without Veil Bonk
-	no_veil_warn_screen = true
+	veil_warn_screen_off = false
+
+[projector]
+	#Block entity render distance for projectors
+	# Default: 96
+	# Range: 1 ~ 2048
+	render_distance = 96
+	#Distance from a projector after which the feed will update in real time
+	# Default: 32.0
+	# Range: 1.0 ~ 512.0
+	update_distance = 32.0
+	#Brightness of the projected image
+	# Default: 0.6000000238418579
+	# Range: 0.0 ~ 4.0
+	intensity = 0.6000000238418579
+	#Shader driven beam
+	fancy_beam = false
+	#Brightness of the beam
+	# Default: 0.07999999821186066
+	# Range: 0.0 ~ 1.0
+	beam_strength = 0.07999999821186066
+
+[performance]
+	#Don't fire other mods level render events in mirrors and feeds. Can make them faster in big modpacks at the cost of visual accuracy. Turn ON to have more stuff render in mirrors and feeds
+	skip_mod_render_events = true
+	#Skip particles in mirrors and live feeds
+	skip_particles = true

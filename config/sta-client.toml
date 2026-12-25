@@ -1,0 +1,34 @@
+#Visual and cinematic effects configuration for Split the Atom
+[visuals]
+	#Visual quality preset for high-pressure steam plumes, vessel explosions and Cherenkov glows (LOW, MEDIUM, HIGH, CINEMATIC). LOW falls back to the original simple steam rendering and a cheap, reduced-resolution Cherenkov glow; CINEMATIC renders everything in full.
+	#Allowed Values: LOW, MEDIUM, HIGH, CINEMATIC
+	quality = "MEDIUM"
+	#Visual quality preset for nuclear detonations (LOW, MEDIUM, HIGH, CINEMATIC). CINEMATIC is the full volumetric cloud at full rate; HIGH and MEDIUM march the same cloud at reduced resolution with coarser lighting and less detail; LOW draws a blocky, Minecraft-style voxel cloud with no volumetric rendering at all.
+	#Allowed Values: LOW, MEDIUM, HIGH, CINEMATIC
+	nukeQuality = "MEDIUM"
+	#Enable distance-attenuated camera shake, FOV punch, and overexposure flash during tank explosions.
+	cameraShake = true
+	#Enable custom volumetric & soft-particle shaders when no external shader pack (Iris/Oculus) is active.
+	shaders = true
+
+#How radiation, fallout and radiation sickness are shown. None of these change the simulation itself.
+[radiation]
+	#Fallout dust and falling ash around contaminated ground (OFF, LOW, MEDIUM, HIGH).
+	#Allowed Values: OFF, LOW, MEDIUM, HIGH
+	falloutParticles = "HIGH"
+	#Strength of the screen tints and vignettes that show nausea, fever, fatigue, bleeding and collapse. 0 turns them off. Vanilla's Distortion Effects slider scales this too.
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	screenEffects = 1.0
+	#Let nausea and disorientation sway the camera a little.
+	cameraSway = true
+	#Heartbeat and laboured breathing while gravely ill.
+	sicknessAudio = true
+	#Give radioactive, irradiated and contaminated items a faint green glow and drifting motes in inventories and the hotbar.
+	itemGlow = true
+	#Show the Geiger counter's meter above the hotbar while one is switched on in a hand.
+	geigerHud = true
+	#Volume of the Geiger counter's clicks and alarm, on top of the Players volume slider.
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	geigerVolume = 1.0

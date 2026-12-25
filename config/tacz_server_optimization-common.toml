@@ -1,0 +1,85 @@
+[phantom_bullets]
+	#Replace world-spawned EntityKineticBullet entities on the server with lightweight pooled phantom ballistic traces
+	EnablePhantomBullets = true
+	#Keep explosive projectiles (e.g., rockets/grenades) as real world entities so clients can see incoming projectiles
+	FallbackExplosiveBulletsToEntity = true
+	#Keep real world entities when an addon spawns a custom subclass of EntityKineticBullet
+	FallbackCustomBulletSubclasses = true
+	#Maximum active phantom ballistic traces per dimension (oldest traces are evicted if exceeded)
+	# Default: 4096
+	# Range: 64 ~ 65536
+	MaxActivePhantomBulletsPerDimension = 4096
+	#Optional cap on bullet flight lifetime in ticks (0 = use gunpack default life)
+	# Default: 0
+	# Range: 0 ~ 1200
+	MaxBulletLifetimeTicks = 0
+	#Discard phantom traces when their segment enters unloaded chunks to avoid synchronous chunk loads
+	DiscardInUnloadedChunks = true
+	#Discard phantom traces below world min build height or zero-gravity bullets flying above world max build height
+	DiscardSkywardZeroGravityBullets = true
+	#Share ServerLevel.getEntities spatial queries across shotgun pellets and clustered shots within the same tick
+	EnableVolleyEntityQueryBatching = true
+	#Extra AABB padding in blocks when caching per-tick spatial entity queries
+	# Default: 4.0
+	# Range: 0.5 ~ 16.0
+	SpatialQueryCacheMarginBlocks = 4.0
+	#Multiplier on the first-tick instant hit-check distance (multiplies the gun's 1-tick bullet speed without changing flight velocity afterward)
+	# Default: 1.5
+	# Range: 1.0 ~ 5.0
+	FirstTickRangeMultiplier = 1.5
+
+[network]
+	#Deduplicate overlapping ServerMessageBulletHitBlock packets from the same shooter in the same tick
+	DeduplicateBlockHitEffectPackets = true
+	#Radius in blocks for same-tick block-hit packet deduplication
+	# Default: 0.08
+	# Range: 0.01 ~ 1.0
+	BlockHitDeduplicationRadius = 0.08
+	#Maximum ServerMessageBulletHitBlock packets sent per shooter per tick (0 = unlimited)
+	# Default: 16
+	# Range: 0 ~ 256
+	MaxBlockHitEffectsPerShooterPerTick = 16
+	#Override max send distance for block-hit impact packets (0 = use TaCZ BulletHitBlockEffectSendDistance)
+	# Default: 0
+	# Range: 0 ~ 512
+	BlockHitEffectMaxDistanceOverride = 0
+
+[visuals]
+	#Send lightweight visual bullet packets so clients render flying bullets, tracers, and trail particles
+	EnableVisualBullets = true
+	#Maximum distance in blocks from the shot origin to send visual bullet packets to players
+	# Default: 192
+	# Range: 16 ~ 512
+	VisualBulletSyncDistance = 192
+	#Send standard TaCZ entity spawn/remove packets to clients that do not have TaCZ Server Optimization installed
+	SendVanillaVisualsToModlessClients = true
+
+[gun_sound_anger]
+	#Completely disable TaCZ's GunSoundAngerEvent so gunfire never searches for or angers nearby mobs
+	DisableGunSoundAnger = false
+	#Enable per-shooter cooldown throttling and silencer attachment caching in GunSoundAngerEvent
+	OptimizeGunSoundAnger = true
+	#Minimum server ticks between GunSoundAngerEvent mob scans per shooter (10 ticks = 0.5s, 0 to disable throttling)
+	# Default: 10
+	# Range: 0 ~ 200
+	GunSoundAngerCooldownTicks = 10
+	#Cache silencer attachment checks per shooter gun/attachment state instead of scanning attachments every shot
+	CacheGunSoundAngerSilencer = true
+
+[server_tick]
+	#Skip ModernKineticGunScriptAPI and LuaNbtAccessor allocations when a gun has no Lua script
+	OptimizeScriptlessGunProperties = true
+	#Skip LinkedList copying in CycleTaskHelper.tick() when no cycle tasks are active
+	OptimizeCycleTaskHelper = true
+	#Use single-pass stream-free dirty entry gathering in SyncedEntityDataEvent.onServerTick
+	OptimizeSyncedEntityDataTick = true
+	#Cache chunk/section lookups and fast-skip air sections and air blocks in TaCZ BlockRayTrace
+	OptimizeBlockRayTrace = true
+	#Fast-skip idle TaCZ shooter ticks, speed modifier/sprint churn, and optimize SyncedEntityData lookups on LivingEntities
+	OptimizeLivingEntityServerTick = true
+	#Skip gun ID parsing and TimelessAPI lookups in ModernKineticGunItem.inventoryTick when a gun has no active heat or overheat lock
+	OptimizeGunInventoryTick = true
+	#Prevent duplicate entity entries per tick in SyncedEntityData.dirtyEntities when multiple keys change on the same entity
+	DeduplicateSyncedDirtyEntities = true
+	#Replace HitboxHelper WeakHashMap/LinkedList history with zero-allocation O(1) ring buffers on players
+	OptimizeHitboxHelper = true

@@ -1,0 +1,24 @@
+#FULL shows everything, MINIMAL hides ghost models and labels, OFF hides all hints
+#Allowed Values: FULL, MINIMAL, OFF
+mode = "FULL"
+#Multiplier for the opacity of ghost blocks, items and fluids
+# Default: 1.0
+# Range: 0.0 ~ 2.0
+ghostOpacity = 1.0
+#Multiplier for the opacity of outlines, arrows and paths
+# Default: 1.0
+# Range: 0.0 ~ 2.0
+outlineOpacity = 1.0
+#Size of floating labels
+# Default: 1.0
+# Range: 0.5 ~ 2.5
+labelScale = 1.0
+#Most labels drawn at once, nearest first
+# Default: 8
+# Range: 0 ~ 64
+maxLabels = 8
+#COLORBLIND swaps the red, green and amber state colours for orange, blue and yellow
+#Allowed Values: STANDARD, COLORBLIND
+palette = "STANDARD"
+#Draw faint outlines of hints hidden behind blocks, and keep their labels
+throughWalls = false

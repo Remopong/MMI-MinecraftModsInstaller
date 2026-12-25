@@ -1,4 +1,4 @@
-_version = 5
+_version = 6
 
 [client]
 	#
@@ -27,7 +27,7 @@ _version = 5
 				# Note: this is a best effort number. 
 				# The actual render distance may be above or below this number 
 				# depending on your other graphic settings.
-				lodChunkRenderDistanceRadius = 100
+				lodChunkRenderDistanceRadius = 256
 				#
 				# This indicates how far apart drops in LOD quality are. 
 				# 
@@ -98,8 +98,10 @@ _version = 5
 				# 
 				# AS_GRASS: all sides of dirt LOD's render using the top (green) color. 
 				# FADE_TO_DIRT: sides fade from grass to dirt. 
-				# AS_DIRT: sides render entirely as dirt.
-				grassSideRendering = "FADE_TO_DIRT"
+				# AS_DIRT: sides render entirely as dirt. 
+				# GRASS_TOP_BLOCK: the top block shows the grass side texture, the rest renders as dirt. 
+				#   Falls back to FADE_TO_DIRT on LODs wider than a block or where textures aren't drawn.
+				grassSideRendering = "GRASS_TOP_BLOCK"
 				#
 				# If true LODs will fade away as you get closer to them. 
 				# If false LODs will cut off abruptly at a set distance from the camera. 
@@ -155,7 +157,7 @@ _version = 5
 				expandDistantBeacons = true
 				#
 				# If true LOD clouds will be rendered.
-				enableCloudRendering = false
+				enableCloudRendering = true
 				#
 				# False = DH will render a single layer of clouds, like vanilla Minecraft. 
 				# True = DH will render 3 layers of clouds at different heights.
@@ -171,7 +173,7 @@ _version = 5
 			[client.advanced.graphics.fog]
 				#
 				# Determines if fog is drawn on DH LODs.
-				enableDhFog = false
+				enableDhFog = true
 				#
 				# What color should fog use? 
 				# 
@@ -309,7 +311,7 @@ _version = 5
 				# Example: "minecraft:grass_block,nylium" 
 				# 
 				# Changes require a restart.
-				blocksDontRenderTextureCsv = "minecraft:bamboo"
+				blocksDontRenderTextureCsv = ""
 				#
 				# A comma separated list of block resource locations 
 				# that DH will render their sides using the bottom texture. 
@@ -318,7 +320,7 @@ _version = 5
 				# Example: "minecraft:grass_block,nylium" 
 				# 
 				# Changes require a restart.
-				blocksDontUseSideTextureCsv = "grass_block,mycelium,nylium,dirt_path,grass"
+				blocksDontUseSideTextureCsv = "grass_block,mycelium,podzol,nylium,dirt_path,grass"
 				#
 				# A comma separated list of tag names 
 				# that DH will render their sides using the bottom texture. 
@@ -339,6 +341,30 @@ _version = 5
 				# 
 				# Changes require a restart.
 				blocksAlwaysRasterizeTextureCsv = "minecraft:beacon"
+
+			[client.advanced.graphics.model]
+				#
+				# If true nearby LODs will render blocks with their real shape 
+				# instead of full cubes. 
+				# If false all LODs render as full cubes. 
+				#  
+				# Only applies to the highest detail LODs.
+				enableBlockModels = true
+				#
+				# If true blocks without collision (plants, flowers) 
+				# also render with their block model. 
+				#  
+				# Turned off when LOD block models are turned off.
+				enableNonCollidingBlockModels = true
+				#
+				# A comma separated list of block resource locations 
+				# that DH won't render with their model. 
+				# Partial matches/incomplete resource locations will also match. 
+				# 
+				# Example: "minecraft:oak_fence,stairs" 
+				# 
+				# Changes require a restart.
+				blocksDontRenderModelCsv = ""
 
 			[client.advanced.graphics.noiseTexture]
 				#
@@ -434,13 +460,17 @@ _version = 5
 				waterSubSurfaceBlockReplacementCsv = "minecraft:kelp,minecraft:tall_seagrass,minecraft:seagrass"
 				#
 				# A comma separated list of block resource locations that will be removed 
-				# when on top of water.
+				# when on top of water. 
+				# Blocks drawn with their block model aren't removed.
 				waterSurfaceBlockReplacementCsv = "minecraft:lily_pad"
 				#
 				# Defines what blocks should be rendered as LODs. 
 				# 
 				# NONE: Include all blocks in the LODs 
-				# NON_COLLIDING: Only render solid blocks in the LODs (tall grass, torches, etc. will be ignored)
+				# NON_COLLIDING: Only render solid blocks in the LODs (tall grass, torches, etc. will be ignored) 
+				# 
+				# Blocks drawn with their block model aren't ignored, 
+				# plants drawn as models are set by enableNonCollidingBlockModels.
 				blocksToIgnore = "NON_COLLIDING"
 				#
 				# Should the blocks underneath avoided blocks gain the color of the avoided block? 
@@ -491,7 +521,7 @@ _version = 5
 			# IP_ONLY: Example: "192.168.1.40" 
 			# NAME_IP: Example: "Minecraft Server IP 192.168.1.40" 
 			# NAME_IP_PORT: Example: "Minecraft Server IP 192.168.1.40:25565"NAME_IP_PORT_MC_VERSION: Example: "Minecraft Server IP 192.168.1.40:25565 GameVersion 1.16.5"
-			serverFolderNameMode = "IP_ONLY"
+			serverFolderNameMode = "NAME_ONLY"
 
 		[client.advanced.autoUpdater]
 			#
@@ -545,7 +575,8 @@ _version = 5
 			# If true several keys can be used to toggle debug states. 
 			# F6 - enable/disable LOD rendering 
 			# F7 - enable/disable LOD only rendering 
-			# F8 - cycle through the different debug rendering modes
+			# F8 - cycle through the different debug rendering modes 
+			# F3+U - also capture the LOD culling frustum (Shift+F3+U to release)
 			enableDebugKeybindings = false
 			#
 			# If true OpenGL Buffer garbage collection will be logged 
@@ -615,6 +646,9 @@ _version = 5
 				# Shows the player's LOD position.
 				showPlayerPos = true
 				#
+				# Shows general information about the renderer.
+				showRendererInfo = true
+				#
 				# Defines what internal detail level the player position will be shown as. 
 				# Internal detail level means: 6 = 1x1 block, 7 = 2x2 blocks, etc.
 				playerPosSectionDetailLevel = 6
@@ -655,53 +689,72 @@ _version = 5
 
 	[common.worldGenerator]
 		#
-		# Defines how LODs will be generated 
-		# outside the vanilla render distance. 
-		# In multiplayer, this may be overridden by the server. 
+		# Configuration for how Distant Horizons generates chunks outside the vanilla render distance. 
+		# This setting doesn't change how Minecraft generates chunks 
+		# or how Distant Horizons will convert chunks to LODs within your vanilla render distance. 
+		# 
+		# This setting may be overridden by the server when connected
+		# to a Distant Horizons supported server.
+		# 
 		# 
 		# SURFACE_THEN_CHUNKS 
-		# The rough surface will be generated first 
-		# then chunks will be generated to fill in 
-		# missing features (ie trees and villages). 
+		# The rough surface (without features or structures, ie trees and villages) 
+		# will be generated first for the full lodChunkRenderDistance 
+		# then a second more accurate pass of LODs generation 
+		# will be performed according to generatorPlan. 
 		# 
-		# Recommended for modded or vanilla worlds. 
+		# Recommended for both modded and vanilla worlds.
 		# 
 		# SURFACE_ONLY 
 		# Only the rough surface will be generated. 
-		# Chunk features like trees and villages 
-		# won't be generated. 
+		# Chunk features like trees and villages won't be generated 
+		# unless you load them within your vanilla render distance. 
 		# 
 		# Recommended for computers that don't have 
 		# enough CPU power or RAM space to handle 
-		# the chunk generator. 
+		#  the chunk generator. 
 		# 
 		# CHUNKS_ONLY 
 		# Slower than either surface options, 
-		# but provides more accurate terrain. 
+		# but provides more accurate terrain by generating 
+		# chunks as set by the chunkGeneratorMode config. 
 		# 
 		# Recommended for custom worlds 
 		# where the surface generator would 
 		# generate incorrect terrain. 
 		# 
 		# DISABLED 
-		# No distant terrain will be generated.
-		generatorPlan = "SURFACE_ONLY"
+		# No distant terrain will be generated. 
+		# LODs will only be created when you load chunks 
+		# in your vanilla render distance.
+		generatorPlan = "SURFACE_THEN_CHUNKS"
 		#
-		# How detailed should LODs be generated outside the vanilla render distance? 
+		# How accurate should LODs be generated outside the vanilla render distance? 
 		# 
 		# PRE_EXISTING_ONLY 
-		# Only create LOD data for already generated chunks. 
+		# Only create LOD data based on already generated chunks. 
+		# For chunks not already generated LODs won't generate 
+		# within the lodChunkRenderDistance.
+		# Full accuracy.
 		# 
 		# FEATURES 
-		# Generate everything except structures. 
-		# Note: This may cause world generator bugs or instability when paired with certain world generator mods. 
+		# Generates everything within the lodChunkRenderDistance 
+		# but doesn't save any chunks to Minecraft's region files. 
+		# Structures and Features (ie villages, trees, etc) may generate 
+		# inaccurately, especially if they cross chunk borders. 
+		# Inaccurate structures/features can be fixed by traveling 
+		# to the problematic chunks. 
+		# 
+		# For already generated chunks PRE_EXISTING_ONLY accuracy is used. 
+		# 
+		# Note: This may cause world generator bugs when paired with 
+		# certain world generator mods or chunks generated in very old MInecraft versions. 
 		# 
 		# INTERNAL_SERVER 
-		# Ask the local server to generate/load each chunk. 
-		# This is the most compatible and will generate structures correctly, 
-		# but may cause server/simulation lag. 
-		# Note: unlike other modes this option DOES save generated chunks to 
-		# Minecraft's region files.
+		# Asks the local server to generate/load each chunk. 
+		# This is the most compatible, will save chunks to Minecraft's region files 
+		# and will always generate structures correctly; 
+		# but may cause server/simulation lag.
 		chunkGeneratorMode = "FEATURES"
 		#
 		# If the Minecraft server thread is taking too long 
@@ -930,7 +983,7 @@ _version = 5
 	# DO NOT CHANGE UNLESS YOU KNOW WHAT YOU'RE DOING.
 	# Autogenerated ID used to prevent multiple independent servers from accidentally
 	# writing over each other's LODs when the same serverKey is set on both.
-	serverId = -1330283892
+	serverId = -1240757868
 	#
 	# Custom server key used which can be used to always reuse the same LOD data folder,
 	# for cases when the server doesn't have a static IP for some reason.
@@ -949,6 +1002,10 @@ _version = 5
 	#
 	# Defines the distance allowed to generate around the player.
 	maxGenerationRequestDistance = 4096
+	#
+	# Send only the LODs that are already saved by the mod.
+	# Note: Generator Plan must be enabled to allow requests.
+	savedLodsOnly = false
 	#
 	# If true, clients will receive real-time LOD updates for chunks outside the client's render distance.
 	enableRealTimeUpdates = true
