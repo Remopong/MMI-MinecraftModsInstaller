@@ -1,7 +1,7 @@
 {
     "minecraft":  "1.21.1",
     "neoforge":  "21.1.262",
-    "generated":  "2026-12-25 15:12",
+    "generated":  "2026-12-25 18:02",
     "mods":  [
                  {
                      "name":  "Security Craft",
@@ -751,6 +751,13 @@
                      "url":  "https://edge.forgecdn.net/files/8324/404/dotbv-neoforge-1.21.1-0.2.0.jar",
                      "size":  1273880,
                      "sha1":  "8b63dceae070dd8f68e3b202b845dd9f6d0e43c0"
+                 },
+                 {
+                     "name":  "dragonkind-evolved-1.5.3",
+                     "file":  "dragonkind-evolved-1.5.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/yo1bGdBx/versions/xWCZpKMt/dragonkind-evolved-1.5.3.jar",
+                     "size":  2221847,
+                     "sha1":  "b55803b8842d06646243ec5be8facfcd50c3ac70"
                  },
                  {
                      "name":  "Dusty Decorations",
