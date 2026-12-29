@@ -169,12 +169,15 @@ try {
 
     Git 'add -A' | Out-Null
     $changes = @(Git 'diff --cached --name-only')
-    if ($changes.Count -eq 0) { Log "Aucun changement, rien a publier."; Annonce; exit 0 }
+    if ($changes.Count -gt 0) {
+        Git "commit -q -m `"Sync instance $(Get-Date -Format 'yyyy-MM-dd HH:mm') ($($changes.Count) fichiers)`"" | Out-Null
+    }
+    # un commit reste local si un push precedent a echoue : il faut le pousser avant d'annoncer
+    if ((Git 'rev-list --count origin/main..HEAD') -eq '0') { Log "Aucun changement, rien a publier."; Annonce; exit 0 }
 
-    Git "commit -q -m `"Sync instance $(Get-Date -Format 'yyyy-MM-dd HH:mm') ($($changes.Count) fichiers)`"" | Out-Null
     Git 'pull -q --rebase origin main' | Out-Null
     Git 'push -q origin main' | Out-Null
-    Log "Publie sur GitHub : $($changes.Count) fichier(s) modifie(s). Tes amis n'ont plus qu'a relancer setup.bat."
+    Log "Publie sur GitHub. Tes amis n'ont plus qu'a relancer setup.bat."
     Annonce
 }
 catch {

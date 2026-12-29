@@ -2,3 +2,4 @@ mods/
 *.jar
 !extra-mods/*.jar
 .vscode/
+docs/local/

@@ -221,6 +221,9 @@ try {
         }
     }
 
+    # Ecrit avant les telechargements : si l'un echoue, les mods deja poses restent purgeables.
+    [IO.File]::WriteAllLines($stateFile, [string[]]$wanted)
+
     $i = 0; $downloaded = 0
     foreach ($m in $pack.mods) {
         $i++
@@ -241,7 +244,6 @@ try {
         Move-Item -LiteralPath $part $target -Force
         $downloaded++
     }
-    [IO.File]::WriteAllLines($stateFile, [string[]]$wanted)
     Write-Host "- $downloaded mod(s) telecharge(s), $($pack.mods.Count - $downloaded) deja a jour."
 
     # 5. Config + KubeJS -----------------------------------------------------
