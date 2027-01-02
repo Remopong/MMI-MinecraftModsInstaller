@@ -139,7 +139,7 @@ function Find-Java {
 function Install-MmiInterface([string]$From, [string]$To) {
     # Un depot git (PC de l'hote) n'est pas ecrase par la version de GitHub
     if ($From -eq $To -or (Test-Path -LiteralPath (Join-Path $To '.git'))) { return }
-    foreach ($f in 'MMI-Interface.ps1', 'MMI.bat', 'mods_infos.json', 'modpack.json', 'mmi_serveur.txt') {
+    foreach ($f in 'MMI-Interface.ps1', 'MMI.bat', 'mmi.ico', 'mods_infos.json', 'modpack.json', 'mmi_serveur.txt') {
         $new = Join-Path $From $f
         $old = Join-Path $To $f
         if (-not (Test-Path -LiteralPath $new)) { continue }
@@ -159,6 +159,8 @@ function New-MmiShortcut([string]$Dir, [string]$Desktop) {
         $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $Desktop 'MMI.lnk'))
         $link.TargetPath = $bat
         $link.WorkingDirectory = $Dir
+        $ico = Join-Path $Dir 'mmi.ico'
+        if (Test-Path -LiteralPath $ico) { $link.IconLocation = "$ico,0" }
         $link.Save()
     } catch { Write-Warning "Raccourci MMI non cree ($_)" }
 }

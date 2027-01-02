@@ -1,5 +1,21 @@
 # Progression
 
+## T0540 : trouver et proposer des mods, icône du raccourci (2027-01-02)
+
+- Fait : `mmi.ico` copié chez le joueur et mis sur `MMI.lnk` (raccourci existant compris) ; onglet « Trouver des mods » (Modrinth ou CurseForge, version lue dans `modpack.json`, NeoForge, « Voir plus », « Page », « Proposer » ou « Déjà installé ») ; envoi au webhook Discord ; pseudo mémorisé dans `%APPDATA%\mmi-interface.json`.
+- Bot modifié ensuite par le chef (`docs/local/T0540_bot.py --appliquer`, `test_bot_propositions.py` et `test_bot_mc.py` OK). Reste à relancer le bot : l'étape 2 ci-dessous se réduit à ça.
+- **PowerShell non exécuté** : ni la fenêtre, ni les tests. Relecture, XAML bien formé et noms de contrôles cohérents seulement.
+- Étapes pour l'utilisateur :
+  1. Lancer `tests\tester.bat`, puis `MMI.bat` (onglet « Trouver des mods »).
+  2. Appliquer le bot : `python docs\local\T0540_bot.py --appliquer` (reteste avant d'écrire), puis relancer le bot.
+  3. Discord : créer un webhook dans le salon des propositions ; le bot doit pouvoir y lire et écrire.
+  4. Facultatif : demander une clé sur console.curseforge.com.
+  5. Compléter `mmi_serveur.txt` (1re ligne = adresse), puis le donner aux joueurs en privé, à côté de `MMI.bat` :
+     `discord_webhook=<URL du webhook>` et `curseforge_cle=<clé>`
+  6. Publier quand les tests passent (`mmi.ico` n'est pas encore suivi par git ; `publish.bat` l'ajoute).
+- Limites : le webhook et la clé sont lisibles par chaque joueur qui reçoit le fichier (en cas d'abus, supprimer le webhook et en créer un autre ; vérifier que les conditions CurseForge permettent de partager la clé). Le pseudo est déclaré, non vérifié. Bot éteint : le message reste dans le salon, mais la proposition n'est pas enregistrée. Doublon : ignoré par le bot, le joueur voit quand même « envoyé ».
+- Choix : « Déjà installé » compare les noms sans crochets ni ponctuation (plus l'identifiant Modrinth s'il est connu) ; un mod nommé autrement sur Modrinth peut rester proposable. Les tests comptent maintenant les mods dans `modpack.json` au lieu du 261 fixe (le pack en a 262).
+
 ## T0539 : distribution et mise à jour de l'interface (2027-01-02)
 
 - Fait : `setup.ps1` copie `MMI-Interface.ps1`, `MMI.bat`, `mods_infos.json`, `mmi_serveur.txt` (+ `modpack.json`, sinon la fenêtre ne s'ouvre pas ou liste des mods périmée) dans le dossier du joueur et crée `MMI.lnk` sur le Bureau ; `mmi_serveur.txt` local remplacé seulement par une adresse non vide ; la fenêtre propose de se rouvrir si elle a été remplacée ; `MMI.bat` finit sur `& exit /b` (remplaçable pendant qu'il tourne) ; `tests/test_setup.ps1` appelé par `tests/tester.bat` ; `tests/sortie/` ignoré par git.

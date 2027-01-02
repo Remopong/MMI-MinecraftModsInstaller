@@ -15,12 +15,12 @@ $pack = Join-Path $base 'pack'
 $joueur = Join-Path $base 'joueur'
 $bureau = Join-Path $base 'bureau'
 New-Item -ItemType Directory -Force $pack, $joueur, $bureau | Out-Null
-$fichiers = 'MMI-Interface.ps1', 'MMI.bat', 'mods_infos.json', 'mmi_serveur.txt'
+$fichiers = 'MMI-Interface.ps1', 'MMI.bat', 'mmi.ico', 'mods_infos.json', 'mmi_serveur.txt'
 foreach ($f in $fichiers) { Set-Content -LiteralPath (Join-Path $pack $f) -Value 'v1' }
 Set-Content -LiteralPath (Join-Path $pack 'mmi_serveur.txt') -Value '# vide'
 
 Install-MmiInterface $pack $joueur
-Verifier '1re installation : les quatre fichiers' (@($fichiers | Where-Object { Test-Path -LiteralPath (Join-Path $joueur $_) }).Count -eq 4)
+Verifier '1re installation : les cinq fichiers' (@($fichiers | Where-Object { Test-Path -LiteralPath (Join-Path $joueur $_) }).Count -eq 5)
 
 $adresse = Join-Path $joueur 'mmi_serveur.txt'
 Set-Content -LiteralPath $adresse -Value 'local.exemple.fr'
@@ -46,11 +46,19 @@ New-Item -ItemType Directory -Force (Join-Path $depot '.git') | Out-Null
 Install-MmiInterface $pack $depot
 Verifier 'depot git (hote) : rien copie' (-not (Test-Path -LiteralPath (Join-Path $depot 'MMI.bat')))
 
-New-MmiShortcut $joueur $bureau
 $lnk = Join-Path $bureau 'MMI.lnk'
+$ancien = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)   # raccourci d'avant l'icone
+$ancien.TargetPath = Join-Path $joueur 'MMI.bat'
+$ancien.Save()
+New-MmiShortcut $joueur $bureau
+$lu = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+Verifier 'raccourci deja cree : recoit l icone' ($lu.IconLocation -like '*\joueur\mmi.ico,0')
+Remove-Item -LiteralPath $lnk
+New-MmiShortcut $joueur $bureau
 Verifier 'raccourci MMI cree' (Test-Path -LiteralPath $lnk)
-$cible = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk).TargetPath
-Verifier 'raccourci vers MMI.bat du joueur' ($cible -like '*\joueur\MMI.bat')
+$lu = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+Verifier 'raccourci vers MMI.bat du joueur' ($lu.TargetPath -like '*\joueur\MMI.bat')
+Verifier 'raccourci neuf : icone' ($lu.IconLocation -like '*\joueur\mmi.ico,0')
 
 "---"
 if ($script:echecs -eq 0) { 'TOUS LES TESTS OK'; exit 0 }

@@ -11,7 +11,8 @@ function Verifier([string]$Nom, [bool]$Ok) {
 
 # 1. Chargement de modpack.json et des descriptions
 $mods = @(Get-MmiMods -ModpackPath (Join-Path $racine 'modpack.json') -ModInfosPath (Join-Path $racine 'mods_infos.json'))
-Verifier "261 mods charges (obtenu $($mods.Count))" ($mods.Count -eq 261)
+$nb = ([regex]::Matches((Get-Content -LiteralPath (Join-Path $racine 'modpack.json') -Raw), '"file"\s*:')).Count   # le pack change a chaque publication
+Verifier "$nb mods charges (obtenu $($mods.Count))" (($nb -gt 0) -and ($mods.Count -eq $nb))
 $avecDesc = @($mods | Where-Object { $_.Description }).Count
 Verifier "253 descriptions rattachees (obtenu $avecDesc)" ($avecDesc -eq 253)
 $jei = @($mods | Where-Object { $_.File -like 'jei-1.21.1-neoforge*' })[0]
@@ -90,6 +91,40 @@ Verifier 'adresse invalide refusee' $refus
 Verifier 'adresse : fichier absent = vide' ((Get-MmiServer (Join-Path $sortie 'absent.txt')) -eq '')
 Verifier 'mmi_serveur.txt du depot lisible' ($null -ne (Get-MmiServer (Join-Path $racine 'mmi_serveur.txt')))
 
+# 5 bis. Lignes cle=valeur (valeurs factices), URL filtrees, lecture des reponses, message
+$faux = 'https://discord.com/api/webhooks/123/abc-DEF_4'
+Set-Content -LiteralPath $txt -Value 'play.exemple.fr:25565', 'curseforge_cle = $2a$10$abc=', "discord_webhook=$faux" -Encoding UTF8
+Verifier 'config : adresse toujours lue' ((Get-MmiServer $txt) -eq 'play.exemple.fr:25565')
+Verifier 'config : cle lue telle quelle' ((Get-MmiConfig $txt 'curseforge_cle') -ceq '$2a$10$abc=')
+Verifier 'config : webhook lu' ((Get-MmiWebhook $txt) -ceq $faux)
+Set-Content -LiteralPath $txt -Value '# commentaire', 'discord_webhook=https://exemple.fr/api/webhooks/1/a' -Encoding UTF8
+Verifier 'config sans adresse : vide, sans erreur' ((Get-MmiServer $txt) -eq '')
+Verifier 'config : cle absente = vide' ((Get-MmiConfig $txt 'curseforge_cle') -eq '')
+Verifier 'config : webhook hors Discord refuse' ((Get-MmiWebhook $txt) -eq '')
+Verifier 'config : fichier absent = vide' ((Get-MmiConfig (Join-Path $sortie 'absent.txt') 'curseforge_cle') -eq '')
+
+Verifier 'version du jeu lue dans modpack.json' ((Get-MmiVersionJeu (Join-Path $racine 'modpack.json')) -match '^\d+\.\d+')
+$u = [Uri]::UnescapeDataString((Get-MmiUrlModrinth '1.21.1' 'a&b' 20))
+Verifier 'Modrinth : filtres version, neoforge, mod' ($u -like '*facets=`[`["versions:1.21.1"`],`["categories:neoforge"`],`["project_type:mod"`]`]&*')
+Verifier 'Modrinth : texte encode et page' ((Get-MmiUrlModrinth '1.21.1' 'a&b' 20) -match '\?query=a%26b&.*&offset=20$')
+$u = Get-MmiUrlCurseForge '1.21.1' 'a&b' 40
+Verifier 'CurseForge : filtres' (@('gameId=432', 'classId=6', 'gameVersion=1.21.1', 'modLoaderType=6', 'searchFilter=a%26b', 'index=40' | Where-Object { ($u -split '[?&]') -notcontains $_ }).Count -eq 0)
+
+Verifier 'nom compare sans crochets ni espaces' ((Get-MmiCle 'FerriteCore ((Neo)Forge)') -eq (Get-MmiCle 'Ferrite Core'))
+$pack = Get-MmiClesPack @([pscustomobject]@{ Name = 'Security Craft'; Url = '' }, [pscustomobject]@{ Name = 'autre-1.0'; Url = 'https://cdn.modrinth.com/data/AbC123/versions/x/autre.jar' }, [pscustomobject]@{ Name = 'project-77'; Url = '' })
+$jsonM = '{"hits":[{"project_id":"x1","slug":"security-craft","title":"SecurityCraft","description":"d","icon_url":""},{"project_id":"AbC123","slug":"autre","title":"Renomme","description":"d","icon_url":"https://x/i.png"},{"project_id":"x3","slug":"neuf","title":"Neuf","description":"d","icon_url":null}],"total_hits":50}'
+$r = Read-MmiModrinth $jsonM $pack
+Verifier 'Modrinth : deja installe par nom et par identifiant' ((($r.Mods | ForEach-Object { $_.Action }) -join ',') -eq 'Déjà installé,Déjà installé,Proposer')
+Verifier 'Modrinth : lien, total, icone vide' (($r.Mods[2].Lien -eq 'https://modrinth.com/mod/neuf') -and ($r.Total -eq 50) -and ($null -eq $r.Mods[0].Icone))
+$r = Read-MmiCurseForge '{"data":[{"id":77,"slug":"sept","name":"Sept","summary":"s","logo":null},{"id":78,"slug":"huit","name":"Huit","summary":"s","logo":{"thumbnailUrl":"https://x/h.png"}}],"pagination":{"totalCount":20000}}' $pack
+Verifier 'CurseForge : deja installe, lien, limite de 10000' ((-not $r.Mods[0].Libre) -and $r.Mods[1].Libre -and ($r.Mods[1].Lien -eq 'https://www.curseforge.com/minecraft/mc-mods/huit') -and ($r.Total -eq 10000))
+
+$corps = New-MmiMessage ("L'été @everyone " + 'x' * 200) 'https://modrinth.com/mod/neuf' 'Joueur_1'
+$m = $corps | ConvertFrom-Json
+$prop = ($m.content | ConvertFrom-Json).mmi_proposition
+Verifier 'message : une ligne, mod (100 max), lien, pseudo' (($m.content -notmatch "`n") -and ($prop.mod.Length -eq 100) -and ($prop.mod -like "L'été*") -and ($prop.lien -eq 'https://modrinth.com/mod/neuf') -and ($prop.pseudo -eq 'Joueur_1'))
+Verifier 'message : aucune mention autorisee' ($corps -match '"allowed_mentions":\{"parse":\[\]\}')
+
 # 6. Bouton Jouer : profil (copie) et version derivee
 $vBase = 'neoforge-21.1.262'
 $dirBase = Join-Path $sortie "versions\$vBase"
@@ -131,15 +166,15 @@ function Open-MmiLauncher { $true }
 $reglages = Join-Path $sortie 'reglages.json'
 Remove-Item -LiteralPath $reglages -ErrorAction SilentlyContinue
 Set-Content -LiteralPath $txt -Value '# vide' -Encoding UTF8
-$fenetre = Build-MmiWindow -Mods $mods -ProfilePaths @($copie) -ServerPath $txt -SettingsPath $reglages
+$fenetre = Build-MmiWindow -Mods $mods -ProfilePaths @($copie) -ServerPath $txt -SettingsPath $reglages -VersionJeu '1.21.1'
 Verifier 'fenetre construite, non affichee' (-not $fenetre.IsVisible)
-Verifier 'compteur au depart : 261 mods sur 261' ($script:Ui.Compte.Text -eq '261 mods sur 261')
+Verifier "compteur au depart : $nb mods sur $nb" ($script:Ui.Compte.Text -eq "$nb mods sur $nb")
 $script:Ui.Recherche.Text = 'JEI'
-Verifier 'recherche en direct : JEI filtre (moins de 261, au moins 1)' (($script:Ui.Liste.Items.Count -ge 1) -and ($script:Ui.Liste.Items.Count -lt 261))
+Verifier "recherche en direct : JEI filtre (moins de $nb, au moins 1)" (($script:Ui.Liste.Items.Count -ge 1) -and ($script:Ui.Liste.Items.Count -lt $nb))
 $script:Ui.Recherche.Text = 'zzzz'
-Verifier 'recherche sans resultat : 0 mods sur 261' ($script:Ui.Compte.Text -eq '0 mods sur 261')
+Verifier "recherche sans resultat : 0 mods sur $nb" ($script:Ui.Compte.Text -eq "0 mods sur $nb")
 $script:Ui.Recherche.Text = ''
-Verifier 'recherche effacee : 261 lignes' ($script:Ui.Liste.Items.Count -eq 261)
+Verifier "recherche effacee : $nb lignes" ($script:Ui.Liste.Items.Count -eq $nb)
 Verifier 'mise a jour auto decochee par defaut' (-not $script:Ui.MajAuto.IsChecked)
 $script:Ui.MajAuto.IsChecked = $true
 $script:Ui.MajAuto.IsChecked = $false
@@ -177,6 +212,61 @@ Verifier 'fenetre remplacee par la mise a jour : propose de la rouvrir' ($script
 function Test-MmiGameRunning { $true }
 Start-MmiUpdate
 Verifier 'jeu ouvert : mise a jour non lancee' (($null -eq $script:Maj) -and ($script:Ui.Statut.Text -like '*reportée*'))
+
+# 8 bis. Trouver et proposer : reseau simule, rien n'est envoye
+$vraieRequete = ${function:Start-MmiRequete}
+$script:envois = @()
+function Start-MmiRequete($Methode, $Url, $Entetes, $Corps, $Fin, $Objet) { $script:envois += [pscustomobject]@{ Methode = $Methode; Url = $Url; Corps = $Corps; Objet = $Objet } }
+Start-MmiTrouver
+$ancienne = $script:Recherche
+Start-MmiTrouver
+Complete-MmiTrouver $ancienne $jsonM ''
+Verifier 'reponse d une ancienne recherche ignoree' ($script:Trouves.Count -eq 0)
+Complete-MmiTrouver $script:Recherche $jsonM ''
+Verifier 'resultats affiches, Voir plus visible' (($script:Ui.Resultats.Items.Count -eq 3) -and ($script:Ui.BtnPlus.Visibility -eq 'Visible'))
+Start-MmiTrouver -Suite
+Verifier 'Voir plus : page suivante' ($script:envois[-1].Url -like '*&offset=20')
+Complete-MmiTrouver $script:Recherche '' 'Pas de réponse'
+Verifier 'erreur reseau : message clair, resultats gardes' (($script:Ui.EtatTrouver.Text -like '*Pas de réponse*') -and ($script:Trouves.Count -eq 3))
+
+$neuf = $script:Trouves[2]
+$script:envois = @()
+Send-MmiProposition $neuf
+Verifier 'sans webhook : message, aucun envoi' (($script:envois.Count -eq 0) -and ($script:Ui.EtatTrouver.Text -like '*mmi_serveur.txt*'))
+Set-Content -LiteralPath $txt -Value 'play.exemple.fr', "discord_webhook=$faux" -Encoding UTF8
+Send-MmiProposition $neuf
+Verifier 'sans pseudo : demande, aucun envoi' (($script:envois.Count -eq 0) -and ($script:Ui.EtatTrouver.Text -like '*pseudo*'))
+$script:Ui.Pseudo.Text = 'Joueur_1'
+Send-MmiProposition $neuf
+Send-MmiProposition $neuf
+Verifier 'double clic : un seul envoi, au webhook' (($script:envois.Count -eq 1) -and ($script:envois[0].Methode -eq 'POST') -and ($script:envois[0].Url -ceq $faux))
+Verifier 'pseudo memorise, case majAuto conservee' (((Get-MmiReglage $reglages 'pseudo') -eq 'Joueur_1') -and ((Get-MmiReglage $reglages 'majAuto') -eq $false))
+Complete-MmiProposition $neuf '' 'Pas de réponse'
+Verifier 'envoi rate : bouton reutilisable' ($neuf.Libre -and ($neuf.Action -eq 'Proposer'))
+Send-MmiProposition $neuf
+Complete-MmiProposition $neuf '' ''
+Verifier 'envoi reussi : confirme et bouton bloque' ((-not $neuf.Libre) -and ($script:Ui.EtatTrouver.Text -like '*envoyé sur Discord*'))
+Send-MmiProposition $script:Trouves[0]
+Verifier 'mod deja installe : jamais envoye' ($script:envois.Count -eq 2)
+$script:envois = @()
+$script:Ui.SrcCurseForge.IsChecked = $true
+Verifier 'CurseForge sans cle : message simple, aucune requete' (($script:envois.Count -eq 0) -and ($script:Ui.EtatTrouver.Text -like '*CurseForge*Modrinth*') -and ($script:Trouves.Count -eq 0))
+
+# File des requetes : reponses simulees
+${function:Start-MmiRequete} = $vraieRequete
+$script:recu = @()
+function Noter-Reponse($o, $t, $e) { $script:recu += "$o|$t|$e" }
+$reponse = New-Object Net.Http.HttpResponseMessage ([Net.HttpStatusCode]::OK)
+$reponse.Content = New-Object Net.Http.StringContent 'corps'
+$ok = New-Object 'Threading.Tasks.TaskCompletionSource[Net.Http.HttpResponseMessage]'
+$ok.SetResult($reponse)
+$ko = New-Object 'Threading.Tasks.TaskCompletionSource[Net.Http.HttpResponseMessage]'
+$ko.SetCanceled()
+[void]$script:Requetes.Add([pscustomobject]@{ Tache = $ok.Task; Fin = 'Noter-Reponse'; Objet = 'a' })
+[void]$script:Requetes.Add([pscustomobject]@{ Tache = $ko.Task; Fin = 'Noter-Reponse'; Objet = 'b' })
+Complete-MmiRequetes
+Verifier 'requetes finies : reponse, delai depasse, file videe' (($script:recu.Count -eq 2) -and ($script:recu[0] -eq 'a|corps|') -and ($script:recu[1] -like 'b||Pas de réponse*') -and ($script:Requetes.Count -eq 0))
+Verifier 'codes HTTP : 204 accepte, 403 et 429 expliques' (((Get-MmiErreurHttp 204) -eq '') -and ((Get-MmiErreurHttp 403) -like '*refusé*') -and ((Get-MmiErreurHttp 429) -like 'Trop*'))
 $fenetre.Close()
 
 # 9. Lancement reel avec -Test (construit la fenetre, n'affiche rien)

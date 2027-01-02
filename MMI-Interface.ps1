@@ -25,6 +25,7 @@ if ($Update -and $MyInvocation.InvocationName -ne '.') {
 Add-Type -AssemblyName PresentationFramework
 Add-Type -AssemblyName PresentationCore
 Add-Type -AssemblyName WindowsBase
+Add-Type -AssemblyName System.Net.Http
 Remove-TypeData System.Array -ErrorAction SilentlyContinue   # evite un bug JSON de PowerShell 5.1 (comme setup.ps1)
 
 # Texte normalise pour la recherche : sans accents, sans casse
@@ -110,15 +111,28 @@ function Set-MmiProfileRam {
     return $ecrits
 }
 
-# Adresse du serveur : 1re ligne non vide qui n'est pas un commentaire. '' = pas de connexion directe.
+# mmi_serveur.txt : adresse du serveur, puis lignes facultatives cle=valeur (curseforge_cle, discord_webhook).
+# Adresse : 1re ligne non vide qui n'est ni un commentaire ni cle=valeur. '' = pas de connexion directe.
 function Get-MmiServer([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path)) { return '' }
     foreach ($l in Get-Content -LiteralPath $Path -Encoding UTF8) {
         $a = $l.Trim()
-        if (-not $a -or $a.StartsWith('#')) { continue }
+        if (-not $a -or $a.StartsWith('#') -or $a -match '^\w+\s*=') { continue }
         if ($a -notmatch '^[A-Za-z0-9._\-]+(:\d{1,5})?$') { throw "Adresse invalide dans mmi_serveur.txt : $a" }
         return $a
     }
+    return ''
+}
+function Get-MmiConfig([string]$Path, [string]$Cle) {
+    if (-not (Test-Path -LiteralPath $Path)) { return '' }
+    foreach ($l in Get-Content -LiteralPath $Path -Encoding UTF8) {
+        if ($l.Trim() -match "^$Cle\s*=\s*(.+)$") { return $Matches[1] }
+    }
+    return ''
+}
+function Get-MmiWebhook([string]$Path) {
+    $url = Get-MmiConfig $Path 'discord_webhook'
+    if ($url -match '^https://(\w+\.)?discord(app)?\.com/api/webhooks/\d+/[\w\-]+$') { return $url }
     return ''
 }
 
@@ -174,15 +188,121 @@ function Open-MmiLauncher {
     return $false
 }
 
-# Case « mise a jour a l'ouverture » (decochee tant que le joueur n'a rien choisi)
-function Get-MmiAutoUpdate([string]$Path) {
+# Choix memorises du joueur (majAuto, pseudo)
+function Get-MmiReglage([string]$Path, [string]$Nom) {
     try {
-        if (Test-Path -LiteralPath $Path) { return [bool](Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json).majAuto }
+        if (Test-Path -LiteralPath $Path) { return (Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json).$Nom }
     } catch { }
-    return $false
+    return $null
 }
-function Set-MmiAutoUpdate([string]$Path, [bool]$Actif) {
-    [IO.File]::WriteAllText($Path, (@{ majAuto = $Actif } | ConvertTo-Json))
+function Set-MmiReglage([string]$Path, [string]$Nom, $Valeur) {
+    $r = $null
+    try { if (Test-Path -LiteralPath $Path) { $r = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json } } catch { }
+    if (-not $r) { $r = [pscustomobject]@{} }
+    Add-Member -InputObject $r -NotePropertyName $Nom -NotePropertyValue $Valeur -Force
+    [IO.File]::WriteAllText($Path, ($r | ConvertTo-Json))
+}
+
+# Case « mise a jour a l'ouverture » (decochee tant que le joueur n'a rien choisi)
+function Get-MmiAutoUpdate([string]$Path) { [bool](Get-MmiReglage $Path 'majAuto') }
+function Set-MmiAutoUpdate([string]$Path, [bool]$Actif) { Set-MmiReglage $Path 'majAuto' $Actif }
+
+# ---- Trouver des mods (Modrinth, CurseForge) et les proposer ----------------
+
+$script:ParPage = 20
+
+function Get-MmiVersionJeu([string]$ModpackPath) {
+    $pack = Get-Content -LiteralPath $ModpackPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if (-not $pack.minecraft -or -not $pack.neoforge) { throw 'modpack.json : version de Minecraft ou de NeoForge absente.' }
+    return [string]$pack.minecraft
+}
+
+# Le pack est toujours NeoForge (champ neoforge de modpack.json)
+function Get-MmiUrlModrinth([string]$Version, [string]$Texte, [int]$Debut) {
+    $facets = '[["versions:{0}"],["categories:neoforge"],["project_type:mod"]]' -f $Version
+    return "https://api.modrinth.com/v2/search?query=$([Uri]::EscapeDataString($Texte))&facets=$([Uri]::EscapeDataString($facets))&limit=$($script:ParPage)&offset=$Debut"
+}
+# gameId 432 = Minecraft, classId 6 = mods, modLoaderType 6 = NeoForge, sortField 2 = popularite
+function Get-MmiUrlCurseForge([string]$Version, [string]$Texte, [int]$Debut) {
+    return "https://api.curseforge.com/v1/mods/search?gameId=432&classId=6&gameVersion=$([Uri]::EscapeDataString($Version))&modLoaderType=6&sortField=2&sortOrder=desc&searchFilter=$([Uri]::EscapeDataString($Texte))&pageSize=$($script:ParPage)&index=$Debut"
+}
+
+# Nom comparable d'un site a l'autre : « FerriteCore ((Neo)Forge) » = « ferritecore »
+function Get-MmiCle([string]$Nom) {
+    $crochets = '\([^()]*\)|\[[^\[\]]*\]'
+    $n = $Nom
+    while ($n -match $crochets) { $n = $n -replace $crochets, '' }
+    if (-not $n.Trim()) { $n = $Nom }
+    return (Get-MmiSearchKey $n) -replace '[^\p{L}\p{Nd}]', ''
+}
+# Mods du pack : noms, plus l'identifiant Modrinth quand l'adresse du fichier le contient
+function Get-MmiClesPack($Mods) {
+    $cles = @{}
+    foreach ($m in $Mods) {
+        $cles[(Get-MmiCle $m.Name)] = $true
+        if ($m.Url -match '^https://cdn\.modrinth\.com/data/([^/]+)/') { $cles["modrinth:$($Matches[1])"] = $true }
+    }
+    return $cles
+}
+
+function New-MmiResultat([string]$Nom, [string]$Description, [string]$Icone, [string]$Lien, [string]$Id, $Pack) {
+    $present = $Pack.ContainsKey((Get-MmiCle $Nom)) -or $Pack.ContainsKey($Id)
+    [pscustomobject]@{
+        Nom = $Nom; Description = $Description; Lien = $Lien
+        Icone = $(if ($Icone -match '^https://') { $Icone } else { $null })
+        Action = $(if ($present) { 'Déjà installé' } else { 'Proposer' }); Libre = -not $present
+    }
+}
+function Read-MmiModrinth([string]$Json, $Pack) {
+    $r = $Json | ConvertFrom-Json
+    [pscustomobject]@{ Total = [int]$r.total_hits; Mods = @(foreach ($h in $r.hits) {
+        New-MmiResultat $h.title $h.description $h.icon_url "https://modrinth.com/mod/$([Uri]::EscapeDataString($h.slug))" "modrinth:$($h.project_id)" $Pack
+    }) }
+}
+function Read-MmiCurseForge([string]$Json, $Pack) {
+    $r = $Json | ConvertFrom-Json
+    # L'API refuse index + pageSize > 10000. Un mod sans nom est note « project-<id> » dans modpack.json.
+    [pscustomobject]@{ Total = [math]::Min([int]$r.pagination.totalCount, 10000); Mods = @(foreach ($h in $r.data) {
+        New-MmiResultat $h.name $h.summary $h.logo.thumbnailUrl "https://www.curseforge.com/minecraft/mc-mods/$([Uri]::EscapeDataString($h.slug))" "project$($h.id)" $Pack
+    }) }
+}
+
+# Corps envoye au webhook ; format lu par DiscordBot\bot.py (proposition_webhook)
+function New-MmiMessage([string]$Mod, [string]$Lien, [string]$Pseudo) {
+    if ($Mod.Length -gt 100) { $Mod = $Mod.Substring(0, 100) }
+    $ligne = @{ mmi_proposition = [ordered]@{ mod = $Mod; lien = $Lien; pseudo = $Pseudo } } | ConvertTo-Json -Compress
+    return [ordered]@{ content = $ligne; allowed_mentions = @{ parse = @() } } | ConvertTo-Json -Compress -Depth 4
+}
+
+# Requete sans figer la fenetre : un minuteur surveille la tache, puis appelle la fonction $Fin (objet, texte, erreur)
+function Start-MmiRequete([string]$Methode, [string]$Url, [hashtable]$Entetes, [string]$Corps, [string]$Fin, $Objet) {
+    $req = [Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::new($Methode), $Url)
+    [void]$req.Headers.TryAddWithoutValidation('User-Agent', 'modpack-interface/1.0')
+    foreach ($k in $Entetes.Keys) { [void]$req.Headers.TryAddWithoutValidation($k, [string]$Entetes[$k]) }
+    if ($Corps) { $req.Content = [Net.Http.StringContent]::new($Corps, [Text.Encoding]::UTF8, 'application/json') }
+    [void]$script:Requetes.Add([pscustomobject]@{ Tache = $script:Http.SendAsync($req); Fin = $Fin; Objet = $Objet })
+    $script:TimerReseau.Start()
+}
+function Get-MmiErreurHttp([int]$Code) {
+    if ($Code -lt 400) { return '' }
+    if ($Code -eq 429) { return 'Trop de demandes : attends une minute, puis réessaie.' }
+    if ($Code -in 401, 403, 404) { return "Accès refusé (code $Code) : préviens l'hôte du serveur." }
+    return "Le site a répondu une erreur (code $Code) : réessaie plus tard."
+}
+function Complete-MmiRequetes {
+    foreach ($r in $script:Requetes.ToArray()) {
+        if (-not $r.Tache.IsCompleted) { continue }
+        $script:Requetes.Remove($r)
+        $texte = ''
+        if ($r.Tache.Status -eq 'RanToCompletion') {
+            $erreur = Get-MmiErreurHttp ([int]$r.Tache.Result.StatusCode)
+            $texte = $r.Tache.Result.Content.ReadAsStringAsync().Result
+        } else {
+            $erreur = 'Pas de réponse : vérifie ta connexion internet, puis réessaie.'
+        }
+        & $r.Fin $r.Objet $texte $erreur
+    }
+    if ($script:Requetes.Count -eq 0) { $script:TimerReseau.Stop() }
 }
 
 # Vrai seulement si GitHub repond ET que le commit installe (note par setup.ps1) est different :
@@ -360,6 +480,42 @@ $script:Xaml = @'
         </DockPanel>
       </TabItem>
 
+      <TabItem Header="🔎 Trouver des mods">
+        <DockPanel x:Name="PanneauTrouver" Margin="8">
+          <DockPanel DockPanel.Dock="Top">
+            <Button x:Name="BtnTrouver" DockPanel.Dock="Right" Margin="8,0,0,0" Content="Rechercher"/>
+            <TextBox x:Name="Trouver"/>
+          </DockPanel>
+          <DockPanel DockPanel.Dock="Top" Margin="0,6">
+            <RadioButton x:Name="SrcModrinth" Content="Modrinth" IsChecked="True" VerticalAlignment="Center"/>
+            <RadioButton x:Name="SrcCurseForge" Content="CurseForge" Margin="16,5" VerticalAlignment="Center"/>
+            <TextBox x:Name="Pseudo" DockPanel.Dock="Right" Width="150" MaxLength="16" Padding="6,4"/>
+            <TextBlock Text="Ton pseudo Minecraft :" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0"/>
+          </DockPanel>
+          <TextBlock x:Name="EtatTrouver" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,8"/>
+          <Button x:Name="BtnPlus" DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Center" Content="Voir plus" Visibility="Collapsed"/>
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="Resultats">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="#121018" CornerRadius="10" Padding="10" Margin="0,0,8,6">
+                    <DockPanel>
+                      <Image DockPanel.Dock="Left" Width="44" Height="44" Margin="0,0,10,0" Source="{Binding Icone}"/>
+                      <Button DockPanel.Dock="Right" Tag="proposer" Padding="12,6" Margin="8,0,0,0" VerticalAlignment="Center" Content="{Binding Action}" IsEnabled="{Binding Libre}"/>
+                      <Button DockPanel.Dock="Right" Tag="page" Padding="12,6" Margin="8,0,0,0" VerticalAlignment="Center" Content="🌐 Page"/>
+                      <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Nom}" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Description}" FontSize="12" Foreground="#9D97B5" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="34"/>
+                      </StackPanel>
+                    </DockPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+      </TabItem>
+
       <TabItem Header="⚙️ Réglages">
         <StackPanel Margin="8">
           <TextBlock x:Name="TitreRam" Margin="0,0,0,8"/>
@@ -402,6 +558,91 @@ function Update-MmiList {
 function Open-MmiModPage {
     $url = [string]$script:Ui.Liste.SelectedItem.Url
     if ($url -match '^https://') { Start-Process $url }
+}
+
+function Set-MmiEtatTrouver([string]$Texte, [string]$Couleur = '#E8E6F0') {
+    $script:Ui.EtatTrouver.Text = $Texte
+    $script:Ui.EtatTrouver.Foreground = $Couleur
+}
+
+# Nouvelle recherche, ou page suivante (-Suite) de la recherche affichee
+function Start-MmiTrouver([switch]$Suite) {
+    if (-not $Suite) {
+        $script:Trouves.Clear()
+        $script:Recherche = [pscustomobject]@{
+            Texte = $script:Ui.Trouver.Text.Trim(); CurseForge = [bool]$script:Ui.SrcCurseForge.IsChecked; Debut = 0
+        }
+    }
+    $r = $script:Recherche
+    $script:Ui.BtnPlus.Visibility = 'Collapsed'
+    $entetes = @{}
+    if ($r.CurseForge) {
+        $cle = Get-MmiConfig $script:ServerPath 'curseforge_cle'
+        if (-not $cle) {
+            Set-MmiEtatTrouver "La recherche CurseForge n'est pas activée sur ce PC (clé absente de mmi_serveur.txt). Utilise Modrinth." '#FBBF24'
+            return
+        }
+        $entetes['x-api-key'] = $cle
+        $url = Get-MmiUrlCurseForge $script:VersionJeu $r.Texte $r.Debut
+    } else {
+        $url = Get-MmiUrlModrinth $script:VersionJeu $r.Texte $r.Debut
+    }
+    Set-MmiEtatTrouver '⏳ Recherche en cours...' '#C4B5FD'
+    Start-MmiRequete 'GET' $url $entetes '' 'Complete-MmiTrouver' $r
+}
+
+function Complete-MmiTrouver($Demande, [string]$Texte, [string]$Erreur) {
+    if (-not [object]::ReferenceEquals($Demande, $script:Recherche)) { return }   # une recherche plus recente est partie
+    if (-not $Erreur) {
+        try {
+            $pack = Get-MmiClesPack $script:Mods
+            $page = if ($Demande.CurseForge) { Read-MmiCurseForge $Texte $pack } else { Read-MmiModrinth $Texte $pack }
+        } catch { $Erreur = 'Réponse illisible du site : réessaie plus tard.' }
+    }
+    if ($Erreur) {
+        Set-MmiEtatTrouver "❌ $Erreur" '#FB7185'
+        if ($Demande.Debut -gt 0) { $script:Ui.BtnPlus.Visibility = 'Visible' }
+        return
+    }
+    foreach ($m in $page.Mods) {
+        if ($script:Proposes.ContainsKey($m.Lien)) { $m.Action = 'Proposé'; $m.Libre = $false }
+        $script:Trouves.Add($m)
+    }
+    $Demande.Debut += $script:ParPage
+    if ($Demande.Debut -lt $page.Total) { $script:Ui.BtnPlus.Visibility = 'Visible' }
+    Set-MmiEtatTrouver $(if ($script:Trouves.Count) { "$($script:Trouves.Count) mods affichés sur $($page.Total) (NeoForge $($script:VersionJeu))" } else { 'Aucun mod trouvé pour cette version.' })
+}
+
+function Send-MmiProposition($Mod) {
+    if (-not $Mod.Libre) { return }
+    $webhook = Get-MmiWebhook $script:ServerPath
+    if (-not $webhook) {
+        Set-MmiEtatTrouver "L'envoi des propositions n'est pas activé sur ce PC : demande à l'hôte le fichier mmi_serveur.txt à jour." '#FBBF24'
+        return
+    }
+    $pseudo = $script:Ui.Pseudo.Text.Trim()
+    if ($pseudo -notmatch '^[A-Za-z0-9_]{3,16}$') {
+        Set-MmiEtatTrouver 'Écris ton pseudo Minecraft à droite (3 à 16 lettres, chiffres ou _), puis reclique sur Proposer.' '#FBBF24'
+        [void]$script:Ui.Pseudo.Focus()
+        return
+    }
+    try { Set-MmiReglage $script:SettingsPath 'pseudo' $pseudo } catch { }   # non memorise : redemande la prochaine fois
+    $Mod.Action = 'Envoi...'; $Mod.Libre = $false   # bloque le double clic
+    $script:Proposes[$Mod.Lien] = $true
+    $script:Ui.Resultats.Items.Refresh()
+    Start-MmiRequete 'POST' $webhook @{} (New-MmiMessage $Mod.Nom $Mod.Lien $pseudo) 'Complete-MmiProposition' $Mod
+}
+
+function Complete-MmiProposition($Mod, [string]$Texte, [string]$Erreur) {
+    if ($Erreur) {
+        $script:Proposes.Remove($Mod.Lien)
+        $Mod.Action = 'Proposer'; $Mod.Libre = $true
+        Set-MmiEtatTrouver "❌ « $($Mod.Nom) » n'a pas été envoyé. $Erreur" '#FB7185'
+    } else {
+        $Mod.Action = 'Proposé'
+        Set-MmiEtatTrouver "✅ « $($Mod.Nom) » a été envoyé sur Discord." '#4ADE80'
+    }
+    $script:Ui.Resultats.Items.Refresh()
 }
 
 function Get-MmiChoixGb {
@@ -502,6 +743,7 @@ function Complete-MmiUpdate([int]$Code) {
             try {
                 $script:Mods = @(Get-MmiMods -ModpackPath $neuf.FullName -ModInfosPath $script:ModInfosPath)
                 Update-MmiList
+                $script:VersionJeu = Get-MmiVersionJeu $neuf.FullName
             } catch { }
         }
     } elseif ($Code -eq 3) {
@@ -522,8 +764,9 @@ function Update-MmiJournal {
 }
 
 function Build-MmiWindow {
-    param($Mods, [string[]]$ProfilePaths, [string]$ServerPath, [string]$SettingsPath, [string]$ModInfosPath)
+    param($Mods, [string[]]$ProfilePaths, [string]$ServerPath, [string]$SettingsPath, [string]$ModInfosPath, [string]$VersionJeu)
     $script:Mods = @($Mods)
+    $script:VersionJeu = $VersionJeu
     $script:ProfilePaths = $ProfilePaths
     $script:ServerPath = $ServerPath
     $script:SettingsPath = $SettingsPath
@@ -539,6 +782,7 @@ function Build-MmiWindow {
     $fenetre = [Windows.Markup.XamlReader]::Parse($script:Xaml)
     $script:Ui = @{}
     foreach ($nom in 'BtnJouer', 'MajAuto', 'Statut', 'BtnMaj', 'Journal', 'Recherche', 'Compte', 'Liste', 'Description', 'Ouvrir',
+        'PanneauTrouver', 'Trouver', 'BtnTrouver', 'SrcModrinth', 'SrcCurseForge', 'Pseudo', 'EtatTrouver', 'BtnPlus', 'Resultats',
         'TitreRam', 'R0', 'R4', 'R6', 'R10', 'Alerte', 'Actuel', 'BtnAppliquer', 'BtnReset', 'Etat') {
         $script:Ui[$nom] = $fenetre.FindName($nom)
     }
@@ -567,6 +811,31 @@ function Build-MmiWindow {
     }
     $script:Ui.MajAuto.Add_Checked($enregistrer)
     $script:Ui.MajAuto.Add_Unchecked($enregistrer)
+
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    $script:Http = New-Object Net.Http.HttpClient
+    $script:Http.Timeout = [TimeSpan]::FromSeconds(20)
+    $script:Requetes = New-Object Collections.ArrayList
+    $script:TimerReseau = New-Object Windows.Threading.DispatcherTimer
+    $script:TimerReseau.Interval = [TimeSpan]::FromMilliseconds(150)
+    $script:TimerReseau.Add_Tick({ Complete-MmiRequetes })
+    $script:Recherche = $null
+    $script:Proposes = @{}
+    $script:Trouves = New-Object 'Collections.ObjectModel.ObservableCollection[object]'
+    $script:Ui.Resultats.ItemsSource = $script:Trouves
+    $script:Ui.Pseudo.Text = [string](Get-MmiReglage $SettingsPath 'pseudo')
+    $script:Ui.BtnTrouver.Add_Click({ Start-MmiTrouver })
+    $script:Ui.Trouver.Add_KeyDown({ if ($_.Key -eq 'Return') { Start-MmiTrouver } })
+    $script:Ui.SrcModrinth.Add_Checked({ Start-MmiTrouver })
+    $script:Ui.SrcCurseForge.Add_Checked({ Start-MmiTrouver })
+    $script:Ui.BtnPlus.Add_Click({ Start-MmiTrouver -Suite })
+    # 1re ouverture de l'onglet : mods populaires
+    $script:Ui.PanneauTrouver.Add_IsVisibleChanged({ if ($script:Ui.PanneauTrouver.IsVisible -and -not $script:Recherche) { Start-MmiTrouver } })
+    $script:Ui.Resultats.AddHandler([Windows.Controls.Primitives.ButtonBase]::ClickEvent, [Windows.RoutedEventHandler]{
+        param($source, $clic)
+        $bouton = $clic.OriginalSource
+        if ($bouton.Tag -eq 'page') { Start-Process $bouton.DataContext.Lien } else { Send-MmiProposition $bouton.DataContext }
+    })
 
     $script:Timer = New-Object Windows.Threading.DispatcherTimer
     $script:Timer.Interval = [TimeSpan]::FromMilliseconds(500)
@@ -599,7 +868,8 @@ function Build-MmiWindow {
 if ($MyInvocation.InvocationName -ne '.') {
     try {
         $mods = @(Get-MmiMods -ModpackPath $ModpackPath -ModInfosPath $ModInfosPath)
-        $fenetre = Build-MmiWindow -Mods $mods -ProfilePaths $ProfilePaths -ServerPath $ServerPath -SettingsPath $SettingsPath -ModInfosPath $ModInfosPath
+        $fenetre = Build-MmiWindow -Mods $mods -ProfilePaths $ProfilePaths -ServerPath $ServerPath -SettingsPath $SettingsPath -ModInfosPath $ModInfosPath `
+            -VersionJeu (Get-MmiVersionJeu $ModpackPath)
     } catch {
         if (-not $Test) { [void][Windows.MessageBox]::Show("Impossible d'ouvrir la fenêtre : $($_.Exception.Message)", 'MMI') }
         Write-Host "ERREUR : $($_.Exception.Message)"
