@@ -136,6 +136,19 @@ function Get-MmiWebhook([string]$Path) {
     return ''
 }
 
+# Fichier recu par la commande /mmi de Discord : le plus recent de Telechargements remplace le local s'il est plus neuf.
+# Le navigateur numerote les doublons (« mmi_serveur (1).txt »), d'ou le joker.
+function Import-MmiServeur([string]$Path, [string]$Dossier) {
+    if (-not $Dossier) { return }
+    try {
+        $recu = Get-ChildItem -Path (Join-Path $Dossier 'mmi_serveur*.txt') -File -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        if (-not $recu) { return }
+        if ((Test-Path -LiteralPath $Path) -and (Get-Item -LiteralPath $Path).LastWriteTime -ge $recu.LastWriteTime) { return }
+        if (Get-MmiServer $recu.FullName) { Copy-Item -LiteralPath $recu.FullName -Destination $Path -Force }
+    } catch { Write-Host "mmi_serveur.txt de Téléchargements ignoré : $($_.Exception.Message)" }
+}
+
 # Met le profil MMI en tete (lastUsed). Avec une adresse : version derivee 'mmi-serveur' (inheritsFrom
 # NeoForge) qui ajoute --quickPlayMultiplayer. Sans adresse : retour a la version NeoForge.
 # setup.ps1 reecrit lastVersionId a chaque mise a jour : c'est pourquoi « Jouer » le repose a chaque fois.
@@ -567,6 +580,7 @@ function Set-MmiEtatTrouver([string]$Texte, [string]$Couleur = '#E8E6F0') {
 
 # Nouvelle recherche, ou page suivante (-Suite) de la recherche affichee
 function Start-MmiTrouver([switch]$Suite) {
+    Import-MmiServeur $script:ServerPath $script:Downloads
     if (-not $Suite) {
         $script:Trouves.Clear()
         $script:Recherche = [pscustomobject]@{
@@ -615,6 +629,7 @@ function Complete-MmiTrouver($Demande, [string]$Texte, [string]$Erreur) {
 
 function Send-MmiProposition($Mod) {
     if (-not $Mod.Libre) { return }
+    Import-MmiServeur $script:ServerPath $script:Downloads
     $webhook = Get-MmiWebhook $script:ServerPath
     if (-not $webhook) {
         Set-MmiEtatTrouver "L'envoi des propositions n'est pas activé sur ce PC : demande à l'hôte le fichier mmi_serveur.txt à jour." '#FBBF24'
@@ -693,6 +708,7 @@ function Invoke-MmiApply {
 
 function Invoke-MmiPlay {
     if (Test-MmiGameRunning) { Set-MmiStatus 'Le launcher ou le jeu est déjà ouvert. Ferme-le, puis clique sur Jouer.' '#FBBF24'; return }
+    Import-MmiServeur $script:ServerPath $script:Downloads
     try {
         if ((Test-MmiOutdated $script:VersionPath) -and (Confirm-MmiUpdate)) { Start-MmiUpdate; return }
         $serveur = ''; $avis = ''
@@ -879,5 +895,6 @@ if ($MyInvocation.InvocationName -ne '.') {
         "Fenêtre construite sans erreur : $($mods.Count) mods."
         exit 0
     }
+    $script:Downloads = Join-Path $env:USERPROFILE 'Downloads'
     [void]$fenetre.ShowDialog()
 }

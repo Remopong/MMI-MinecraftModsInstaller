@@ -275,6 +275,19 @@ Verifier "lancement -Test sans erreur (code $LASTEXITCODE)" ($LASTEXITCODE -eq 0
 Write-Output $sortieTest
 
 "---"
+$dl = Join-Path ([IO.Path]::GetTempPath()) "mmi-dl-$PID"
+[void](New-Item -ItemType Directory -Force $dl)
+$local = Join-Path $dl 'local.txt'
+Set-Content -LiteralPath $local 'ancien.exemple.fr'
+(Get-Item -LiteralPath $local).LastWriteTime = (Get-Date).AddDays(-1)
+Set-Content -LiteralPath (Join-Path $dl 'mmi_serveur (1).txt') 'nouveau.exemple.fr'
+Import-MmiServeur $local $dl
+Verifier '/mmi : fichier plus récent repris' ((Get-MmiServer $local) -eq 'nouveau.exemple.fr')
+Set-Content -LiteralPath (Join-Path $dl 'mmi_serveur (2).txt') 'pas une adresse !'
+(Get-Item -LiteralPath (Join-Path $dl 'mmi_serveur (2).txt')).LastWriteTime = (Get-Date).AddMinutes(1)
+Import-MmiServeur $local $dl
+Verifier '/mmi : fichier invalide ignoré' ((Get-MmiServer $local) -eq 'nouveau.exemple.fr')
+
 if ($script:echecs -eq 0) { 'TOUS LES TESTS OK'; exit 0 }
 "$($script:echecs) ECHEC(S)"
 exit 1
