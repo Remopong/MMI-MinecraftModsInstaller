@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MMI - Maquette de l'interface joueurs</title>
+<style>
+  body { margin:0; padding-bottom:30px; font-family:"Segoe UI",Arial,sans-serif; color:#e8e6f0; min-height:100vh;
+    background: radial-gradient(900px 600px at 10% 0%,#3b1d73 0,transparent 60%), radial-gradient(800px 600px at 100% 40%,#5b1a6e 0,transparent 55%), #0b0a10; }
+  .bandeau { background:rgba(0,0,0,.5); color:#8d88a3; padding:8px 16px; font-size:12px; }
+  .fenetre { width:720px; margin:24px auto; background:rgba(26,23,36,.85); border:1px solid rgba(167,139,250,.28); border-radius:20px; overflow:hidden; box-shadow:0 0 60px rgba(139,92,246,.28),0 20px 40px rgba(0,0,0,.6); }
+  .titre { padding:20px 24px; font-size:22px; font-weight:800; color:#fff; background:linear-gradient(110deg,#4c1d95,#7c3aed 50%,#c026d3); text-shadow:0 2px 12px rgba(0,0,0,.4); }
+  .onglets { display:flex; gap:6px; margin:14px 20px 0; padding:5px; background:#121018; border-radius:14px; }
+  .onglets button { flex:1; padding:10px; border:none; background:none; color:#9d97b5; font-size:15px; cursor:pointer; border-radius:10px; }
+  .onglets button.actif { color:#fff; font-weight:700; background:linear-gradient(110deg,#7c3aed,#a855f7); box-shadow:0 0 18px rgba(168,85,247,.55); }
+  .contenu { padding:20px 24px; min-height:420px; }
+  .ecran { display:none; } .ecran.actif { display:block; }
+  .gros { width:100%; font-size:18px; font-weight:800; padding:18px; color:#fff; border:none; border-radius:16px; cursor:pointer; background:linear-gradient(110deg,#6d28d9,#a855f7,#d946ef); box-shadow:0 0 30px rgba(168,85,247,.55); transition:.2s; }
+  .gros:hover { transform:translateY(-2px); box-shadow:0 0 44px rgba(217,70,239,.75); }
+  .secondaire { padding:9px 16px; color:#ddd6fe; background:rgba(139,92,246,.12); border:1px solid rgba(167,139,250,.35); border-radius:12px; cursor:pointer; }
+  .secondaire:hover { background:rgba(139,92,246,.28); }
+  .etat { margin:14px 0; padding:14px 16px; background:rgba(139,92,246,.12); border:1px solid rgba(167,139,250,.35); border-radius:14px; }
+  .log { background:#08070c; color:#c4b5fd; font-family:Consolas,monospace; font-size:12px; padding:12px; height:110px; overflow:auto; white-space:pre-wrap; border:1px solid #2a2638; border-radius:14px; }
+  .rouge { color:#fb7185; }
+  input { accent-color:#a855f7; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:8px; border-bottom:1px solid #2a2638; }
+  th { color:#a78bfa; } tr:hover td { background:rgba(139,92,246,.14); }
+  input[type=text],input[type=url] { width:100%; box-sizing:border-box; padding:12px 14px; font-size:14px; color:#fff; background:#121018; border:1px solid #373149; border-radius:12px; outline:none; }
+  input[type=text]:focus,input[type=url]:focus { border-color:#a855f7; box-shadow:0 0 14px rgba(168,85,247,.5); }
+  label { display:block; margin:12px 0 4px; font-weight:bold; }
+  .petit { font-size:12px; color:#9d97b5; }
+  .avance { margin-top:16px; border-top:1px solid #2a2638; padding-top:10px; }
+  .avance summary { cursor:pointer; color:#9d97b5; font-size:13px; }
+  code { background:#121018; color:#c4b5fd; padding:2px 6px; border-radius:6px; font-size:12px; }
+  .msg { background:#121018; border:1px solid #373149; border-radius:12px; padding:12px; font-family:Consolas,monospace; font-size:13px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="bandeau">MAQUETTE (données d'exemple, aucun fichier lu ni modifié). Les noms de mods et les chiffres sont inventés.</div>
+
+<div class="fenetre">
+  <div class="titre">✨ MMI · Installateur du modpack</div>
+  <div class="onglets">
+    <button class="actif" data-ecran="e1">🚀 Installer</button>
+    <button data-ecran="e2">🧩 Mes mods</button>
+    <button data-ecran="e3">💡 Proposer un mod</button>
+  </div>
+
+  <div class="contenu">
+
+    <!-- ECRAN 1 : installer / mettre a jour -->
+    <div class="ecran actif" id="e1">
+      <p>Pack : <b>Minecraft 1.21.1 / NeoForge</b> · 261 mods</p>
+      <button class="gros" onclick="lancer()">⚡ Installer / mettre à jour le pack</button>
+
+      <p style="margin-top:14px">
+        <label style="display:inline; font-weight:normal">
+          <input type="checkbox" id="auto" checked onchange="majEtat()"> Mises à jour automatiques
+        </label>
+      </p>
+
+      <div class="etat" id="etat">Pack à jour (version du 25/12/2026 à 18:02).</div>
+
+      <p class="petit">
+        Vérification : à l'ouverture de cette fenêtre, et au démarrage de Windows si la case est cochée (au plus toutes les 6 h).
+        Si le jeu ou le launcher est ouvert, la mise à jour est reportée : ferme-les puis clique sur « Réessayer ».
+      </p>
+
+      <div class="log" id="log">Prêt.</div>
+      <p><button class="secondaire" onclick="reessayer()">Réessayer</button></p>
+    </div>
+
+    <!-- ECRAN 2 : liste des mods -->
+    <div class="ecran" id="e2">
+      <p><input type="text" id="recherche" placeholder="Rechercher un mod (ex. : carte, shader)..." oninput="filtrer()"></p>
+      <p class="petit" id="compte">12 mods sur 12</p>
+      <div style="max-height:330px; overflow:auto">
+        <table>
+          <thead><tr><th>Nom</th><th>Fichier</th><th>Taille</th></tr></thead>
+          <tbody id="liste"></tbody>
+        </table>
+      </div>
+      <p class="petit">Double-clique sur un mod pour ouvrir sa page de téléchargement.</p>
+    </div>
+
+    <!-- ECRAN 3 : proposer un mod -->
+    <div class="ecran" id="e3">
+      <p>Tu as repéré un mod qui manque ? Donne le lien et un mot, l'hôte le verra.</p>
+      <label for="lien">Lien (CurseForge ou Modrinth)</label>
+      <input type="url" id="lien" placeholder="https://www.curseforge.com/minecraft/mc-mods/...">
+      <label for="mot">Un mot pour le décrire</label>
+      <input type="text" id="mot" placeholder="ex. : minimap">
+      <label for="pseudo">Ton pseudo (facultatif)</label>
+      <input type="text" id="pseudo" placeholder="ton pseudo Discord">
+      <p><button class="gros" onclick="preparer()">Préparer le message</button></p>
+      <div id="sortie" style="display:none">
+        <label>Message à coller dans le salon #propositions</label>
+        <div class="msg" id="msg"></div>
+        <p><button class="secondaire" onclick="copier()">Copier</button> <span class="petit" id="copie"></span></p>
+      </div>
+      <p class="petit">Aucun compte GitHub n'est nécessaire. Rien n'est envoyé depuis ton PC : tu colles le message dans Discord.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Fenetre RAM / Java : cachee ; ouverte depuis le bouton Avance (ecran 1) -->
+<div class="fenetre" style="width:720px">
+  <div class="titre">⚙️ Réglages avancés (profil « MMI - Serveur »)</div>
+  <div class="contenu" style="min-height:0">
+    <p>Mémoire réservée au jeu :</p>
+    <p>
+      <label style="display:inline"><input type="radio" name="ram" checked> Automatique (recommandé, 6 Go sur ce PC)</label><br>
+      <label style="display:inline"><input type="radio" name="ram"> Léger : 4 Go</label><br>
+      <label style="display:inline"><input type="radio" name="ram"> Standard : 6 Go</label><br>
+      <label style="display:inline"><input type="radio" name="ram"> Large : 10 Go</label>
+    </p>
+    <p class="petit rouge" id="avertRam" style="display:none">Trop de mémoire pour ce PC : Windows va ralentir.</p>
+    <p class="petit">Options Java : <code>-XX:+UseZGC -XX:+ZGenerational</code> (les seules utiles démontrées, voir docs/INTERFACE.md).</p>
+    <p><button class="secondaire" onclick="alert('Maquette : rien n\'est écrit.')">Appliquer</button>
+       <button class="secondaire" onclick="alert('Maquette : réglages recommandés remis.')">Remettre les réglages recommandés</button></p>
+    <details class="avance">
+      <summary>Avancé (texte exact du profil, lecture seule)</summary>
+      <p><code>-Xms6G -Xmx6G -XX:+UseZGC -XX:+ZGenerational</code></p>
+      <p class="petit">Le launcher doit être fermé avant d'appliquer.</p>
+    </details>
+  </div>
+</div>
+
+<script>
+  // Données d'exemple (inventées)
+  const mods = [
+    ["Exemple Carte Mini", "exemple-carte-mini-1.0.jar", "1,2 Mo"],
+    ["Exemple Cuisine Plus", "exemple-cuisine-2.3.jar", "4,8 Mo"],
+    ["Exemple Bâtiments", "exemple-batiments-0.9.jar", "3,1 Mo"],
+    ["Exemple Shader Léger", "exemple-shader-1.4.jar", "0,6 Mo"],
+    ["Exemple Outils Étendus", "exemple-outils-5.0.jar", "2,2 Mo"],
+    ["Exemple Animaux", "exemple-animaux-3.1.jar", "1,9 Mo"],
+    ["Exemple Magie Douce", "exemple-magie-0.4.jar", "5,5 Mo"],
+    ["Exemple Bibliothèque", "exemple-lib-2.0.jar", "0,8 Mo"],
+    ["Exemple Sons Ambiance", "exemple-sons-1.1.jar", "7,4 Mo"],
+    ["Exemple Véhicules", "exemple-vehicules-4.2.jar", "3,9 Mo"],
+    ["Exemple Inventaire Trié", "exemple-inventaire-1.7.jar", "0,4 Mo"],
+    ["Exemple Ciel Étoilé", "exemple-ciel-2.8.jar", "1,5 Mo"]
+  ];
+
+  function rendu(liste) {
+    const corps = document.getElementById("liste");
+    corps.innerHTML = "";
+    for (const [nom, fichier, taille] of liste) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td></td><td></td><td></td>";
+      tr.children[0].textContent = nom;
+      tr.children[1].textContent = fichier;
+      tr.children[2].textContent = taille;
+      corps.appendChild(tr);
+    }
+    document.getElementById("compte").textContent = liste.length + " mods sur " + mods.length;
+  }
+
+  function sansAccents(s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  function filtrer() {
+    const q = sansAccents(document.getElementById("recherche").value.trim());
+    rendu(mods.filter(m => sansAccents(m[0] + " " + m[1]).includes(q)));
+  }
+
+  function onglet(bouton) {
+    document.querySelectorAll(".onglets button").forEach(b => b.classList.remove("actif"));
+    document.querySelectorAll(".ecran").forEach(e => e.classList.remove("actif"));
+    bouton.classList.add("actif");
+    document.getElementById(bouton.dataset.ecran).classList.add("actif");
+  }
+  document.querySelectorAll(".onglets button").forEach(b => b.addEventListener("click", () => onglet(b)));
+
+  function ecrire(t) {
+    const log = document.getElementById("log");
+    log.textContent += "\n" + t;
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function lancer() {
+    ecrire("== Vérification du launcher");
+    ecrire("- Ferme le launcher Minecraft avant de continuer (ici : simulation, rien n'est lancé).");
+    ecrire("- Exemple de fin : Termine ! Ouvre le launcher, choisis « MMI - Serveur » et clique sur JOUER.");
+    document.getElementById("etat").textContent = "Pack à jour (version du 25/12/2026 à 18:02).";
+  }
+
+  function majEtat() {
+    const e = document.getElementById("etat");
+    e.textContent = document.getElementById("auto").checked
+      ? "Pack à jour. Vérification automatique activée."
+      : "Pack à jour. Vérification automatique désactivée : clique sur Installer pour vérifier.";
+  }
+
+  function reessayer() {
+    ecrire("- Réessai : le jeu est fermé (simulation).");
+  }
+
+  function preparer() {
+    const lien = document.getElementById("lien").value.trim();
+    const mot = document.getElementById("mot").value.trim();
+    const pseudo = document.getElementById("pseudo").value.trim();
+    const sortie = document.getElementById("sortie");
+    if (!/^https:\/\//.test(lien) || !mot) {
+      sortie.style.display = "none";
+      alert("Il faut un lien https:// et un mot.");
+      return;
+    }
+    let texte = "MMI proposition : " + lien + " — " + mot;
+    if (pseudo) texte += " (de " + pseudo + ")";
+    document.getElementById("msg").textContent = texte;
+    sortie.style.display = "block";
+  }
+
+  function copier() {
+    const t = document.getElementById("msg").textContent;
+    navigator.clipboard.writeText(t).then(
+      () => document.getElementById("copie").textContent = "Copié.",
+      () => document.getElementById("copie").textContent = "Copie impossible : sélectionne le texte."
+    );
+  }
+
+  rendu(mods);
+</script>
+</body>
+</html>

@@ -12,6 +12,9 @@ Installe et met a jour automatiquement les mods, configs et scripts KubeJS du se
 3. Double-clique sur **setup.bat** et laisse faire.
 4. Ouvre le launcher, choisis le profil **MMI - Serveur** et clique sur **JOUER**.
 
+Un raccourci **MMI** est cree sur le Bureau (fenetre pour jouer et mettre a jour). Garde le dossier extrait :
+le raccourci pointe dedans.
+
 **Mettre a jour :** quand le serveur change de mods, ferme le launcher et relance simplement `setup.bat`.
 Le script recupere tout seul la derniere version sur GitHub et ne telecharge que ce qui a change.
 

@@ -147,7 +147,7 @@
 
 	[misc.treading_water_swim]
 		#Players and humanoid mobs move their arms and legs like swimming when upright in water
-		enabled = true
+		enabled = false
 		#Spread legs a bit sideways while swimming upright
 		leg_splay = false
 

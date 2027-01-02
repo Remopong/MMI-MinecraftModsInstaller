@@ -9,7 +9,8 @@
 param(
     [switch]$Local,                                   # utiliser les fichiers a cote du script au lieu de GitHub
     [string]$Repo   = 'Remopong/MMI-MinecraftModsInstaller',
-    [string]$Branch = 'main'
+    [string]$Branch = 'main',
+    [string]$InstallDir                               # dossier du joueur (passe par l'auto-mise a jour)
 )
 
 $ErrorActionPreference = 'Stop'
@@ -134,6 +135,46 @@ function Find-Java {
     return "$work\jre\bin\java.exe"
 }
 
+# --- Interface joueurs : fichiers poses a cote de setup.ps1 + raccourci Bureau ---
+function Install-MmiInterface([string]$From, [string]$To) {
+    # Un depot git (PC de l'hote) n'est pas ecrase par la version de GitHub
+    if ($From -eq $To -or (Test-Path -LiteralPath (Join-Path $To '.git'))) { return }
+    foreach ($f in 'MMI-Interface.ps1', 'MMI.bat', 'mods_infos.json', 'modpack.json', 'mmi_serveur.txt') {
+        $new = Join-Path $From $f
+        $old = Join-Path $To $f
+        if (-not (Test-Path -LiteralPath $new)) { continue }
+        # L'adresse du joueur n'est remplacee que par une adresse non vide
+        if ($f -eq 'mmi_serveur.txt' -and (Test-Path -LiteralPath $old)) {
+            $line = @(Get-Content -LiteralPath $new -Encoding UTF8 | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })[0]
+            if ($line -notmatch '^[A-Za-z0-9._\-]+(:\d{1,5})?$') { continue }
+        }
+        try { Copy-Item -LiteralPath $new -Destination $old -Force } catch { Write-Warning "$f non mis a jour ($_)" }
+    }
+}
+
+function New-MmiShortcut([string]$Dir, [string]$Desktop) {
+    $bat = Join-Path $Dir 'MMI.bat'
+    if (-not (Test-Path -LiteralPath $bat)) { return }
+    try {
+        $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $Desktop 'MMI.lnk'))
+        $link.TargetPath = $bat
+        $link.WorkingDirectory = $Dir
+        $link.Save()
+    } catch { Write-Warning "Raccourci MMI non cree ($_)" }
+}
+
+if ($MyInvocation.InvocationName -eq '.') { return }   # tests : fonctions seules
+
+if (-not $InstallDir) {
+    $InstallDir = $PSScriptRoot
+    # Lance par un ancien setup.ps1 (sans -InstallDir) : le dossier du joueur est dans la commande du parent
+    if ($PSScriptRoot -like '*\mmi-setup\pack\*') {
+        $parentId = (Get-CimInstance Win32_Process -Filter "ProcessId = $PID").ParentProcessId
+        $cmdLine = (Get-CimInstance Win32_Process -Filter "ProcessId = $parentId").CommandLine
+        if ($cmdLine -match '-File\s+"?([^"]+?)\\setup\.ps1') { $InstallDir = $Matches[1] }
+    }
+}
+
 try {
     Write-Host "===================================================" -ForegroundColor Green
     Write-Host "   Installation / mise a jour du modpack MMI" -ForegroundColor Green
@@ -177,9 +218,19 @@ try {
         foreach ($f in 'setup.ps1', 'setup.bat') {
             try { Copy-Item (Join-Path $src $f) (Join-Path $PSScriptRoot $f) -Force } catch { }
         }
-        & powershell -NoProfile -ExecutionPolicy Bypass -File $newScript -Local
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $newScript -Local -InstallDir $InstallDir
         exit $LASTEXITCODE
     }
+
+    # Commit installe, note a la fin : « Jouer » le compare a GitHub. Le relancement apres
+    # auto-mise a jour passe -Local mais vient quand meme de GitHub (dossier mmi-setup\pack).
+    $commit = ''
+    if ($src -like '*\mmi-setup\pack\*') {
+        try { $commit = (Invoke-RestMethod -UseBasicParsing -TimeoutSec 10 -Uri "https://api.github.com/repos/$Repo/commits/$Branch").sha } catch { }
+    }
+
+    Install-MmiInterface $src $InstallDir
+    New-MmiShortcut $InstallDir ([Environment]::GetFolderPath('Desktop'))
 
     $pack = Get-Content (Join-Path $src 'modpack.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     $versionId = "neoforge-$($pack.neoforge)"
@@ -315,6 +366,8 @@ try {
     }
     [IO.File]::WriteAllText($profiles, ($lp | ConvertTo-Json -Depth 32), (New-Object Text.UTF8Encoding $false))
     }
+
+    if ($commit) { Set-Content -LiteralPath (Join-Path $gameDir '.mmi-version') -Value $commit }
 
     Write-Host ""
     Write-Host "===================================================" -ForegroundColor Green

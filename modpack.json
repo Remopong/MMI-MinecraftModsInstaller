@@ -1,7 +1,7 @@
 {
     "minecraft":  "1.21.1",
     "neoforge":  "21.1.262",
-    "generated":  "2026-12-25 18:02",
+    "generated":  "2027-01-02 16:10",
     "mods":  [
                  {
                      "name":  "Security Craft",
@@ -1243,6 +1243,13 @@
                      "sha1":  "e83052a92c4ca0016bcfe7f0207273983dc84698"
                  },
                  {
+                     "name":  "Metal Upscaler",
+                     "file":  "MetalUpscaler-neoforge-0.6.2-mc1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10595/986/MetalUpscaler-neoforge-0.6.2-mc1.21.1.jar",
+                     "size":  30885288,
+                     "sha1":  "ffaa108aaea692b5a09eba0a214dbd5953afa61d"
+                 },
+                 {
                      "name":  "MezzConfig",
                      "file":  "mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
                      "url":  "https://edge.forgecdn.net/files/10459/378/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
@@ -1628,7 +1635,7 @@
                      "sha1":  "774dae2a81ba825edd5decde37f466b052aeeb5e"
                  },
                  {
-                     "name":  "SuperMartijn642\u0027s Config Lib",
+                     "name":  "Papyrus Config Library",
                      "file":  "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
                      "url":  "https://edge.forgecdn.net/files/5546/996/supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
                      "size":  207514,

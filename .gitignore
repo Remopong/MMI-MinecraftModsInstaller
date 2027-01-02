@@ -3,3 +3,5 @@ mods/
 !extra-mods/*.jar
 .vscode/
 docs/local/
+tests/sortie/
+mmi_serveur.txt

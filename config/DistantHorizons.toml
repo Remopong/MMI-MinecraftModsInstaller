@@ -8,7 +8,7 @@ _version = 6
 		[client.advanced.graphics]
 			#
 			# Enable Screen Space Ambient Occlusion
-			enableSsao = true
+			enableSsao = false
 			#
 			# Enabling Anti-Aliasing smooths edges and reduces flickering when moving.
 			enableAntiAliasing = true
@@ -27,13 +27,13 @@ _version = 6
 				# Note: this is a best effort number. 
 				# The actual render distance may be above or below this number 
 				# depending on your other graphic settings.
-				lodChunkRenderDistanceRadius = 256
+				lodChunkRenderDistanceRadius = 150
 				#
 				# This indicates how far apart drops in LOD quality are. 
 				# 
 				# Higher settings will increase the distance between drops 
 				# but will increase memory and GPU usage.
-				horizontalQuality = "MEDIUM"
+				horizontalQuality = "LOW"
 				#
 				# What is the maximum detail LODs can render at? 
 				# Higher settings will increase memory and GPU usage. 
@@ -54,7 +54,7 @@ _version = 6
 				# 
 				# Lowest Quality: HEIGHT_MAP
 				# Highest Quality: PIXEL_ART
-				verticalQuality = "MEDIUM"
+				verticalQuality = "LOW"
 				#
 				# If true DH will try to use the camera position when 
 				# determining LOD quality drop-off. 
@@ -84,7 +84,7 @@ _version = 6
 				# 
 				# COMPLETE: LODs will render transparent. 
 				# DISABLED: LODs will be opaque.
-				transparency = "COMPLETE"
+				transparency = "DISABLED"
 				#
 				# How should LODs be shaded? 
 				# 
@@ -101,7 +101,7 @@ _version = 6
 				# AS_DIRT: sides render entirely as dirt. 
 				# GRASS_TOP_BLOCK: the top block shows the grass side texture, the rest renders as dirt. 
 				#   Falls back to FADE_TO_DIRT on LODs wider than a block or where textures aren't drawn.
-				grassSideRendering = "GRASS_TOP_BLOCK"
+				grassSideRendering = "FADE_TO_DIRT"
 				#
 				# If true LODs will fade away as you get closer to them. 
 				# If false LODs will cut off abruptly at a set distance from the camera. 
@@ -113,7 +113,7 @@ _version = 6
 				# NONE: Fastest, there will be a pronounced border between DH and MC rendering. 
 				# SINGLE_PASS: Fades after MC's transparent pass, opaque blocks underwater won't be faded. 
 				# DOUBLE_PASS: Slowest, fades after both MC's opaque and transparent passes, provides the smoothest transition.
-				vanillaFadeMode = "DOUBLE_PASS"
+				vanillaFadeMode = "SINGLE_PASS"
 				#
 				# This is the same as vanilla Biome Blending settings for Lod area. 
 				#     Note: anything above '0' will slow down LOD loading time. 
@@ -121,7 +121,7 @@ _version = 6
 				#     '0' equals to Vanilla Biome Blending of '1x1' or 'OFF', 
 				#     '1' equals to Vanilla Biome Blending of '3x3', 
 				#     '2' equals to Vanilla Biome Blending of '5x5'...
-				lodBiomeBlending = 3
+				lodBiomeBlending = 1
 				#
 				# How bright LOD colors are. 
 				# 
@@ -157,7 +157,7 @@ _version = 6
 				expandDistantBeacons = true
 				#
 				# If true LOD clouds will be rendered.
-				enableCloudRendering = true
+				enableCloudRendering = false
 				#
 				# False = DH will render a single layer of clouds, like vanilla Minecraft. 
 				# True = DH will render 3 layers of clouds at different heights.
@@ -173,7 +173,7 @@ _version = 6
 			[client.advanced.graphics.fog]
 				#
 				# Determines if fog is drawn on DH LODs.
-				enableDhFog = true
+				enableDhFog = false
 				#
 				# What color should fog use? 
 				# 
@@ -349,13 +349,13 @@ _version = 6
 				# If false all LODs render as full cubes. 
 				#  
 				# Only applies to the highest detail LODs.
-				enableBlockModels = true
+				enableBlockModels = false
 				#
 				# If true blocks without collision (plants, flowers) 
 				# also render with their block model. 
 				#  
 				# Turned off when LOD block models are turned off.
-				enableNonCollidingBlockModels = true
+				enableNonCollidingBlockModels = false
 				#
 				# A comma separated list of block resource locations 
 				# that DH won't render with their model. 
@@ -727,7 +727,7 @@ _version = 6
 		# No distant terrain will be generated. 
 		# LODs will only be created when you load chunks 
 		# in your vanilla render distance.
-		generatorPlan = "SURFACE_THEN_CHUNKS"
+		generatorPlan = "SURFACE_ONLY"
 		#
 		# How accurate should LODs be generated outside the vanilla render distance? 
 		# 
@@ -871,7 +871,7 @@ _version = 6
 	[common.multiThreading]
 		#
 		# How many threads should be used by Distant Horizons?
-		numberOfThreads = 6
+		numberOfThreads = 3
 		#
 		# A value between 1.0 and 0.0 that represents the percentage 
 		# of time each thread can run before going idle. 

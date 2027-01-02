@@ -1,0 +1,45 @@
+{
+  "profiles": {
+    "mmi": {
+      "name": "MMI - Serveur",
+      "type": "custom",
+      "icon": "Furnace",
+      "lastVersionId": "neoforge-21.1.262",
+      "gameDir": "C:\\Users\\Exemple\\AppData\\Roaming\\.minecraft\\modpacks\\MMI",
+      "javaArgs": "-Xms4G -Xmx4G -XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+DisableExplicitGC -XX:+ParallelRefProcEnabled",
+      "created": "2026-12-01T10:00:00.000Z",
+      "lastUsed": "2026-12-20T18:00:00.000Z"
+    },
+    "autre": {
+      "name": "Vanilla test",
+      "type": "custom",
+      "icon": "Grass",
+      "lastVersionId": "1.21.1",
+      "gameDir": "C:\\Users\\Exemple\\AppData\\Roaming\\.minecraft",
+      "javaArgs": "-Xmx2G -Xms512M",
+      "created": "2025-03-10T08:00:00.000Z",
+      "lastUsed": "2026-11-02T21:30:00.000Z"
+    },
+    "latest-release": {
+      "name": "",
+      "type": "latest-release",
+      "icon": "Grass",
+      "lastVersionId": "latest-release",
+      "created": "2024-01-01T00:00:00.000Z",
+      "lastUsed": "2026-10-10T12:00:00.000Z"
+    }
+  },
+  "settings": {
+    "crashAssistance": true,
+    "enableAdvanced": false,
+    "enableAnalytics": true,
+    "enableHistorical": false,
+    "enableSnapshots": false,
+    "keepLauncherOpen": false,
+    "profileSorting": "ByLastPlayed",
+    "showGameLog": false,
+    "showMenu": false,
+    "soundOn": false
+  },
+  "version": 3
+}
