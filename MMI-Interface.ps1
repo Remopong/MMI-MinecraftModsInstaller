@@ -65,7 +65,7 @@ function Get-MmiRamGB { [math]::Round((Get-CimInstance Win32_ComputerSystem).Tot
 function Get-MmiAutoGB([int]$RamGB) {
     if ($RamGB -ge 30) { 10 } elseif ($RamGB -ge 15) { 6 } elseif ($RamGB -ge 7) { 4 } else { 2 }
 }
-function Get-MmiJavaArgs([int]$Gb) { "-Xms${Gb}G -Xmx${Gb}G -XX:+UseZGC -XX:+ZGenerational" }
+function Get-MmiJavaArgs([int]$Gb) { "-Xms${Gb}G -Xmx${Gb}G -XX:+UseZGC -XX:+ZGenerational -XX:+DisableExplicitGC -XX:+ParallelRefProcEnabled" }
 
 # Launcher ou jeu ouvert : on n'ecrit pas le profil (javaw.exe du jeu = ligne de commande avec modpacks\MMI)
 function Test-MmiGameRunning {
@@ -533,7 +533,7 @@ $script:Xaml = @'
         <StackPanel Margin="8">
           <TextBlock x:Name="TitreRam" Margin="0,0,0,8"/>
           <RadioButton x:Name="R0" Tag="0" IsChecked="True"/>
-          <RadioButton x:Name="R4" Tag="4" Content="🪶 Léger : 4 Go"/>
+          <RadioButton x:Name="R4" Tag="4" Content="🍃 Léger : 4 Go"/>
           <RadioButton x:Name="R6" Tag="6" Content="⚖️ Standard : 6 Go"/>
           <RadioButton x:Name="R10" Tag="10" Content="🐘 Large : 10 Go"/>
           <TextBlock x:Name="Alerte" Foreground="#FB7185" Text="⚠️ Trop de mémoire pour ce PC : Windows va ralentir." Visibility="Collapsed"/>

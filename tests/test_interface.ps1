@@ -34,7 +34,7 @@ Verifier 'recherche reelle MEKANISM = mekanism (3 mods)' ((@(Find-MmiMods $mods 
 Verifier 'palier auto : 16 Go -> 6' ((Get-MmiAutoGB 16) -eq 6)
 Verifier 'palier auto : 32 Go -> 10' ((Get-MmiAutoGB 32) -eq 10)
 Verifier 'palier auto : 8 Go -> 4' ((Get-MmiAutoGB 8) -eq 4)
-Verifier 'javaArgs 6 Go' ((Get-MmiJavaArgs 6) -eq '-Xms6G -Xmx6G -XX:+UseZGC -XX:+ZGenerational')
+Verifier 'javaArgs 6 Go' ((Get-MmiJavaArgs 6) -eq '-Xms6G -Xmx6G -XX:+UseZGC -XX:+ZGenerational -XX:+DisableExplicitGC -XX:+ParallelRefProcEnabled')
 
 # 4. Ecriture sur une copie du profil
 $sortie = Join-Path $PSScriptRoot 'sortie'

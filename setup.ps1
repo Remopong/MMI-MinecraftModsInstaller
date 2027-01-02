@@ -340,7 +340,7 @@ try {
     Step "6. Profil du launcher"
     $ramGB = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
     $alloc = if ($ramGB -ge 30) { 10 } elseif ($ramGB -ge 15) { 6 } elseif ($ramGB -ge 7) { 4 } else { 2 }
-    $jvm = "-Xms${alloc}G -Xmx${alloc}G -XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+DisableExplicitGC -XX:+ParallelRefProcEnabled"
+    $jvm = "-Xms${alloc}G -Xmx${alloc}G -XX:+UseZGC -XX:+ZGenerational -XX:+DisableExplicitGC -XX:+ParallelRefProcEnabled"
 
     $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
     foreach ($profiles in $profileFiles) {
